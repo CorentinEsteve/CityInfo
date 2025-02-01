@@ -44,6 +44,8 @@ export default function Layout({ children }) {
             <Link href="/city/Bordeaux">Bordeaux</Link>
           </div>
           <div className="content-area">
+            <div className="city-cards"></div>
+            <div className="search-results"></div>
             <div className="stats">
               <div className="stat-item">
                 <span className="stat-number">32K+</span>
@@ -62,7 +64,6 @@ export default function Layout({ children }) {
                 <span className="stat-label">Départements</span>
               </div>
             </div>
-            <div className="city-cards"></div>
           </div>
         </div>
 

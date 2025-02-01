@@ -187,7 +187,7 @@ body {
 }
 
 #searchBar {
-  width: 100%;
+  width: calc(100% - 3.6rem);
   padding: 1rem 1.8rem;
   font-size: 1.1rem;
   border: none;
@@ -230,6 +230,11 @@ body {
   gap: 4rem;
   justify-content: center;
   margin-bottom: 2rem;
+}
+
+.city-cards:not(:empty) ~ .stats,
+.search-results:not(:empty) ~ .stats {
+  display: none;
 }
 
 .stat-item {
@@ -504,10 +509,12 @@ body {
 /* ------------------------ City Cards ------------------------ */
 
 .city-cards h3 {
-  color: black;
+  color: white;
   font-weight: 400;
   margin: 0;
   margin-bottom: 1.5rem;
+  margin-top: 1.5rem;
+  text-align: left;
 }
 
 .city-card {
@@ -599,7 +606,7 @@ h2 {
   display: flex;
   justify-content: space-between;
   color: whitesmoke;
-  margin-top: 1.5rem;
+  align-items: center;
 }
 
 .category-title h3 {
@@ -919,16 +926,62 @@ h2 {
 
 .comparison-table table {
   width: 100%;
-  border-collapse: collapse;
-  border: 1px solid transparent;
-  background-color: rgba(255, 255, 255, 0.155);
-  border-radius: 8px;
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.5rem 0;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.comparison-table {
-  width: 100%;
-  font-size: .95rem;
+.comparison-table td[style*="background-color"] {
+  position: relative;
+  background: rgba(255, 255, 255, 0) !important;
+}
+
+.comparison-table th {
+  background: rgba(0, 0, 0, 0.2);
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+  padding: 1rem 1.5rem;
+}
+
+.comparison-table td {
+  padding: 1rem 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.comparison-table tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Better value indicator */
+.comparison-table td[style*="background-color: #68b36b"] {
+  color: rgba(104, 179, 107, 1) !important;
+}
+
+/* Worse value indicator */
+.comparison-table td[style*="background-color: #ff6f61"] {
+  color: rgba(255, 111, 97, 1) !important;
+}
+
+/* Equal value indicator */
+.comparison-table td[style*="background-color: #6699cc"] {
+  color: rgba(102, 153, 204, 1) !important;
+}
+
+/* Value transitions */
+.comparison-table td {
+  transition: color 0.2s ease;
 }
 
 .comparison-table th,
@@ -955,7 +1008,6 @@ h2 {
 }
 
 .comparison-table td:first-child {
-  color: #363636;
   padding-right: 1rem;
   font-size: .8rem;
 }
@@ -984,22 +1036,18 @@ h2 {
 .comparison-table-title {
   background-color: #BAD3E5;
   padding: .5rem;
+  color: #363636 !important;
 }
 
-.comparison-table-description {
-  background-color: #B7E7B7;
-  padding: .5rem 1rem;
-  color: green !important;
-  font-weight: 500;
-}
-
-.comparison .description{
+.comparison .description {
   color: green;
   font-weight: 500;
+  font-size: .9rem;
   text-align: center;
   background-color: #F5F5FB;
   border-radius: 8px;
-  padding: 0.5rem;
+  padding: .5rem 1rem;
+  border: 1px solid #e9e9e9;
 }
 
 .city-info-container .chart-container{
@@ -1043,13 +1091,14 @@ h2 {
 .chart-container {
   width: 100%;
   margin-bottom: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.85)!important;
+  border-radius: 8px;
 }
 
 #temperatures {
   width: 100%;
   height: 10rem;
   padding: 1rem;
-  background-color: white;
   border-radius: 8px;
 }
 
@@ -1145,7 +1194,7 @@ th {
 
 .city-info-container{
   padding: 1rem;
-  background-color: white;
+  background-color: rgba(255, 255, 255, 0.9);
   border-radius: 8px;
 }
 
@@ -1218,20 +1267,105 @@ th {
 /* --------------------------------- Footer --------------------------------- */
 
 footer {
-  position: relative;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background-color: rgba(255, 255, 255, 0.7);
-  border-radius: 8px;
-  color: rgb(92, 92, 92);
-  font-size: 0.9rem;
-  text-align: center;
-  margin-top: 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem 0;
+  margin-top: 4rem;
+  color: white;
 }
 
-footer p{
-  padding: 1rem 1rem;
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-section h4 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+  margin-bottom: 0.5rem;
+}
+
+.footer-section p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  color: white;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  opacity: 1;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.social-links a {
+  color: white;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+  font-size: 1.2rem;
+}
+
+.social-links a:hover {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  footer {
+    padding: 2rem 1rem;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 0 1rem;
+  }
+
+  .footer-bottom {
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
 }
 
 /* Comparison popup */
@@ -1428,7 +1562,8 @@ footer p{
 
 @media (max-width: 767px), (orientation: landscape) and (max-width: 767px) {
   .main {
-    padding: 0 1rem 3rem 1rem;
+    padding: 1rem;
+    margin: 0;
   }
 
   .main-title{
@@ -1548,11 +1683,6 @@ footer p{
     top: .5rem;
     right: .5rem;
   }
-  
-  .header {
-    background-color: rgb(255, 255, 255, .9);
-    width: 100%;
-  }
 
   .header a {
     padding: 1rem .5rem;
@@ -1566,7 +1696,6 @@ footer p{
   .header span{
     border-radius: 0 8px 8px 0;
     margin: 0;
-    color: #1E3266;
   }
 
   .topbar{
@@ -1583,7 +1712,7 @@ footer p{
   }
 
   .city-cards {
-    padding: 1rem;
+    margin: 0;
   }
 
   .city-card {
@@ -1603,13 +1732,13 @@ footer p{
     margin-bottom: 1rem;
   } 
 
-  .chart-container{
+  .chart-container {
     width: 100%;
     height: 50vh;
     position: relative;
   }
 
-  #temperatures{
+  #temperatures {
     padding: .5rem;
     padding-right: 0;
   }
@@ -1665,7 +1794,6 @@ footer p{
   }
 
   .comparison-table th {
-    font-size: .8rem;
     padding: .5rem 0;
     max-width: 3rem;
     white-space: nowrap;
@@ -1685,6 +1813,38 @@ footer p{
 
   #comparison-btn {
     width: 100%;
+  }
+
+  /* Update table styles for mobile */
+  #cityTable {
+    width: 100%;
+    border-collapse: collapse; /* Ensure no extra space between cells */
+  }
+
+  #cityTable td {
+    padding: 0.6rem 0.5rem !important; /* Further reduce padding */
+    white-space: nowrap; /* Prevent text wrapping */
+    font-size: 0.9rem;
+  }
+
+  #cityTable th {
+    padding: 0.6rem 0.5rem !important; /* Further reduce padding */
+    white-space: nowrap;
+    font-size: 0.8rem;
+  }
+
+  #cityTable .arrow {
+    font-size: 0.7rem;
+    color: #666;
+  }
+
+
+  /* Make the table container scrollable horizontally */
+  .search-results {
+    margin: 0;
+    width: calc(100% - 2rem);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
   }
 }
 
@@ -1711,6 +1871,7 @@ footer p{
   align-items: center;
   padding: 0.5rem 2rem;
   margin: 0 auto;
+  background-color: #7381acc8;
 }
 
 .logo-link {
@@ -1885,28 +2046,6 @@ footer p{
   opacity: 0.9;
 }
 
-/* Responsive styles */
-@media (max-width: 768px) {
-  .hero h1 {
-    font-size: 2rem;
-  }
-  
-  .stats {
-    gap: 2rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  
-  .popular-cities {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  
-  .search-container {
-    padding: 0 1rem;
-  }
-}
-
 /* Add content area styles */
 .content-area {
   width: 100%;
@@ -1973,4 +2112,109 @@ footer p{
 .compare-btn:hover {
   background: rgba(255, 255, 255, 0.25);
   transform: translateY(-1px);
+}
+
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  div .hero {
+    padding: 6rem 0;
+  }
+  
+  .stats {
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2rem;
+    margin: 4rem;
+    justify-content: space-evenly
+  }
+
+  .stat-label {
+    font-size: .8rem;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+  }
+  
+  .popular-cities {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    font-size: .7rem;
+    padding: .2rem .5rem;
+    margin: 0 -1rem;
+  }
+
+  .subtitle {
+    font-size: .9rem;
+    margin-bottom: 2rem!important;
+  }
+
+  .search-container {
+    padding: 0 1rem;
+    margin-bottom: 1rem;
+  }
+
+  #searchBar {
+      width: 100%;
+      padding: .6rem 1.5rem;
+      font-size: 1rem;
+  }
+
+  .city-actions {
+    margin: 1rem 0;
+    justify-content: center;
+  }
+
+  .city-actions .compare-btn {
+    font-size: .9rem;
+  }
+
+  .popup {
+    width: 100%;
+    max-height: 100%;
+  }
+
+  .popup #comparison-search {
+    width: 100%;
+  }
+
+  .popup #comparison-results {
+    margin: 0;
+    padding: 0;
+  }
+
+  .popup h3 {
+    text-align: center;
+  }
+
+  .popup .popup-content {
+    padding: 1.5rem;
+  }
+
+  .city-info-tag {
+    padding: .5rem;
+  }
+
+  .comparison .city-info {
+    margin-top: 1rem;
+  }
+
+  .comparison .city-info-tag {
+    padding: 1rem;
+  }
+
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* Include padding and border in element's total width and height */
 }
