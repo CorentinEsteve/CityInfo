@@ -1,0 +1,72 @@
+import { fetchCityData } from '../utils/FetchCityData';
+import { initializeTemperatureComparisonChart } from '../integration/Charts';
+import { generateMap2 } from '../integration/Maps';
+import { comparisonTable } from './ComparisonTable';
+import { createWeatherParagraph } from './CreateWeatherParagraph';
+
+function createCityInfoTag(cityName, cityData, color) {
+    return `
+        <div class="city-info-tag">
+            <div class="city-comparison-title">
+                <p class="comparison-letter" style="background-color: ${color};">${cityName.charAt(0)}</p>
+                <h2><strong>${cityName}</strong></h2>
+            </div>
+            <h3>Région : <strong>${cityData.region}</strong></h3>
+            <h3>Département : <strong>${cityData.departement} (${cityData.codeDepartement})</strong></h3>
+            <h3>Code postal : <strong>${cityData.codePostal.toLocaleString('fr-FR')}</strong></h3>
+            <h3>Population : <strong>${cityData.population.toLocaleString('fr-FR')} habitants </strong>
+                <span style="color: ${cityData.populationEvolution >= 0 ? 'green' : 'red'}">${cityData.populationEvolution >= 0 ? '+ ' : ''}${cityData.populationEvolution} %</span>
+            </h3>
+            <div class="cityscore">
+                <p>CityScore : ${cityData.score} / 10</p>
+            </div>
+        </div>
+    `;
+}
+
+export function generateComparisonHtml(cityName1, cityName2, cityData1, cityData2, color1, color2) {
+    const weatherDescription = createWeatherParagraph(cityName1, cityName2, cityData1.matchingWeatherData, cityData2.matchingWeatherData);
+
+    setTimeout(() => {
+        generateMap2(cityData1.latitude, cityData1.longitude, cityData2.latitude, cityData2.longitude);
+        initializeTemperatureComparisonChart(cityName1, cityName2, cityData1.matchingWeatherData, cityData2.matchingWeatherData);
+    }, 100);
+
+    return `
+        <div class="city-info">
+            ${createCityInfoTag(cityName1, cityData1, color1)}
+            ${createCityInfoTag(cityName2, cityData2, color2)}
+        </div>
+        <h2>Tableau de comparaison</h2>
+        ${comparisonTable(cityName1, cityName2, cityData1, cityData2)}
+        <h2>Températures moyennes</h2>
+        <div class="city-info-container">
+        <div class="chart-container">
+        <canvas id="temperaturesComparison"></canvas>
+        </div>
+        <p class="description">${weatherDescription}</p>
+        </div>
+        <h2>Localisation des villes</h2>
+        <div id="map2"></div>
+    `;
+}
+
+export async function compareCities(cityName1, cityName2) {
+    try {
+        const [cityData1, cityData2] = await Promise.all([
+            fetchCityData(decodeURIComponent(cityName1)),
+            fetchCityData(decodeURIComponent(cityName2))
+        ]);
+
+        document.getElementById('comparison-btn').style.display = 'none';
+
+        if (cityData1 && cityData2) {
+            const html = generateComparisonHtml(cityName1, cityName2, cityData1, cityData2, '#EE82EE', '#32AAFF');
+            document.querySelector('.city-cards').innerHTML = `<div class="city-container comparison">${html}</div>`;
+        } else {
+            console.error("Failed to retrieve data for one or both cities");
+        }
+    } catch (error) {
+        console.error("Failed to compare cities:", error);
+    }
+}

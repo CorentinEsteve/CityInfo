@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NYY9D955EY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-NYY9D955EY');
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    
+
+    <meta name="title" content="Données des Villes de France | CityInfo">
+    <meta name="description" content="Découvrez les données démographiques, économiques et environnementales des villes de France sur CityInfo.">
+    <meta name="keywords" content="Données démographiques, Villes de France, Population, Code postal, Densité d'habitants, Salaire moyen par ville, Répartition des âges, Utilisation des transports en commun, Criminalité, Températures annuelles par mois, Produits AOP, commune, Type de logement, Éducation, Informations, Statistiques, urbaines, Carte de France, Explorer les villes françaises, Comparaison, Meilleures villes de France, Découvrir la France">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Corentin Esteve">
+    <base href="/" />
+
+    <title>CityInfo | Données des Villes de France</title>
+
+    <link rel="shortcut icon" href="logo.ico" type="image/x-icon">
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="canonical" href="https://cityinfo.fr" />
+    <link rel="stylesheet" href="style.css" />
+    
+    <script src="https://kit.fontawesome.com/9dddc8a281.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/realm-web"></script>
+
+  </head>
+  <body>
+    <div class="container">
+      <div id="topbar" class="topbar">
+        <div class="header" id="header">
+            <a href="/">
+                <img src="logo.png" alt="Logo de CityInfo" id="logo">
+                <span>CityInfo</span>
+            </a>
+        </div>
+        <nav class="navigation" aria-label="Primary Navigation">
+          <ul>
+            <li class="nav-item active" data-path="/" id="allCities"><a href="/" aria-label="All Cities"><i class="fa-solid fa-list"></i>Toutes les villes</a></li>
+            <li class="nav-item" data-path="/en-vedette" id="featuredCities"><a href="/en-vedette" aria-label="Featured Cities"><i class="fa-regular fa-star"></i>Villes en vedette</a></li>
+            <li class="nav-item" id="randomCity" data-path="/random"><a href="#" aria-label="Random City"><i class="fa-solid fa-shuffle"></i>Ville au hasard</a></li>
+          </ul>
+        </nav>
+        <div id="burger" class="burger">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+
+      <div class="main">
+
+        <div class="main-title">
+          <h1 id="title">Données des villes de France</h1>
+
+          <div class="search-container">
+            <span class="search-icon"><i class="fas fa-search"></i></span>
+            <input type="text" id="searchBar" placeholder="Rechercher une ville">
+          </div>
+        </div>
+
+        <button id="comparison-btn">Comparer avec une autre ville
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div id="loader" style="display: none;">
+          <img src="loader.svg" alt="Loading..." />
+        </div>
+
+        <div id="info">
+          <p>CityInfo est actuellement en phase bêta, mais référencie déjà plus de 32 000 villes partout en France !</p>
+        </div>
+
+        <div class="city-cards"></div>
+        
+        
+        <footer>
+          <p>&copy; CityInfo.fr | Corentin Esteve 2023. Tous droits réservés. Données : Insee 2020 à 2023.</p>
+        </footer>
+      </div>
+      
+
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

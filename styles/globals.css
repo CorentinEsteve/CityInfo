@@ -1,0 +1,1423 @@
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+/* CSS Variables */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --line: color-mix(in lch, canvasText 25%, transparent);
+  --size: 40px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Grid background effect */
+:root::before {
+  --line: color-mix(in lch, canvasText 25%, transparent);
+  --size: 40px;
+  content: '';
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  background: linear-gradient(
+        90deg,
+        var(--line) 1px,
+        transparent 1px var(--size)
+      )
+      0 -5vmin / var(--size) var(--size),
+    linear-gradient(var(--line) 1px, transparent 1px var(--size)) 0 -5vmin / var(
+        --size
+      ) var(--size);
+  mask: linear-gradient(-15deg, transparent 60%, white);
+  top: 0;
+  z-index: -1;
+}
+
+/* Font faces */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/Montserrat/Montserrat-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/Montserrat/Montserrat-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+/* Base styles */
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--foreground);
+  background-color: rgba(119, 115, 159, 0.5);
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Rest of your component styles */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+p {
+  margin: 0;
+}
+
+/* ... rest of your styles ... */
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  height: 100vh;
+  background-color: rgba(119, 115, 159, 0.5);
+  overflow: auto;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  /* margin-top: 1rem; */
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  display: flex; 
+}
+
+.topbar {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  min-width: fit-content;
+  top: 0;
+  z-index: 9997;
+  align-items: center;
+  padding: 0;
+  margin: 0 2rem 0 1rem;
+  max-height: 100vh;
+}
+
+#logo {
+  width: 2.7rem;
+  height: 2.7rem;
+  margin-right: 1rem;
+  cursor: pointer;
+}
+
+.header a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.8rem .5rem;
+  text-transform: uppercase;
+}
+
+.header span {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: white;
+  margin: 0;
+  cursor: pointer;
+}
+
+.navigation {
+  display: flex;
+  justify-content: start;
+  width: 100%;
+  color: #808080;
+}
+
+.navigation ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.navigation li {
+  width: 100%; /* Ensure all <li> elements take full width */
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.navigation a {
+  text-decoration: none;
+  color: #7572df;
+  font-size: .95rem;
+  font-weight: 500;
+  padding: .8rem 2rem;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: .2s ease;
+  gap: .5rem;
+}
+
+.navigation a:hover {
+  background-color: #9593e3;
+  color: white;
+  transition: .2s ease;
+}
+
+.navigation .active a {
+  font-weight: 600;
+  color: white;
+  background-color: #7572df;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+}
+
+.navigation li a i{
+  padding-right: 0.8rem;
+}
+
+/* ------------------------ Header main ------------------------ */
+
+.main{
+  flex-grow: 1;
+  padding: 0 2rem 0 0;
+  padding-bottom: 4rem;
+  min-height: 100vh;
+}
+
+.header-main{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+/* ------------------------ Search bar ------------------------ */
+
+.search-container {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #959595;
+  font-size: .85rem;
+  z-index: 1;
+}
+
+.search-container input {
+  width: 17rem;
+  max-width: 100%;
+  padding: .6rem 0.2rem .6rem 3rem;
+  font-size: .9rem;
+  font-family: 'Montserrat', sans-serif;
+  box-sizing: border-box;
+  background: white;
+  border: none;
+  border-radius: 30px;
+  outline: none;
+  color: #959595;
+  transition: background 0.3s ease;
+  border: 1px solid #d8d8de;
+}
+
+.search-container input:focus {
+  border: 1px solid #c3d1ff;
+}
+
+#searchBar::placeholder {
+  color: #959595;
+  font-weight: 500;
+}
+
+/* ------------------------ Div Info ------------------------ */
+
+#info {
+  display: none;
+  padding: 1.2rem 2rem;
+  border-radius: 8px;
+  background-color: #ded2ff;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  margin-bottom: 1rem;
+}
+
+#info p {
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 0;
+  color: #575757;
+}
+
+/* ------------------------ City Cards ------------------------ */
+
+.city-cards {
+  flex: 1 1 15rem;
+  flex-wrap: wrap;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+}
+
+.city-card {
+  flex: 1 1 15rem;
+  padding: 1.5rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  align-self: stretch;
+}
+
+.city-cards h3 {
+  color: black;
+  font-weight: 400;
+  margin: 0;
+  margin-bottom: 1.5rem;
+}
+
+.city-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  margin-bottom: .5rem;
+  color: #575757;
+  font-weight: 500;
+}
+
+.city-card p {
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 0;
+  margin-bottom: .5rem;
+  color: #575757;
+}
+
+.city-card .fas {
+  color: #575757;
+  font-size: 1rem;
+}
+
+.featured-cities {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  /* overflow: hidden;
+  overflow-x: auto; */
+  width: 100%;
+}
+
+.city-card-header {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ------------------------ City page ------------------------ */
+
+.city-container{
+  flex: 1 1 15rem;
+  border-radius: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.main-title{
+  display: flex;
+  justify-content: space-between;
+  margin: 3rem 0;
+}
+
+h1 {
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+h2 {
+  color: black;
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin: 0;
+}
+
+.category-title{
+  display: flex;
+  justify-content: space-between;
+  color: black;
+}
+
+.city-image img {
+  width: 100%;
+  max-height: 15rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  object-fit: cover;
+  position: relative;
+}
+
+.city-container .city-name {
+  color: white;
+  font-size: 2rem;
+  text-align: center;
+  font-weight: 600;
+  margin: 0;
+  padding: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  margin-bottom: 2rem;
+}
+
+/* ------------------------ Businesses ------------------------ */
+
+.business-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  color: black;
+}
+
+.business-card {
+  flex: 1 1 15rem;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  background: #f0f0f5;
+  display: flex;
+  flex-direction: column;
+}
+
+.business-card img {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 10px;
+  height: 10rem;
+  object-fit: cover;
+}
+
+.business-card h4 {
+  margin: 0;
+  margin-top: 1rem;
+}
+
+.business-card p {
+  margin-top: 0.5rem;
+  font-size: .9rem;
+}
+
+/* ------------------------ Comparison ------------------------ */
+
+#comparison-btn {
+  display: none; /* Hidden by default */
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+#comparison-btn:hover {
+  background-color: #357abd;
+}
+
+#comparison-btn .fa-arrow-right {
+  margin-left: 0.5rem;
+}
+
+/* Make sure the button is visible on city pages */
+.city-container #comparison-btn {
+  display: block;
+}
+
+.city-container h2{
+  color: black;
+  margin-bottom: 1rem;
+  margin-left: .5rem;
+  font-weight: 400;
+  font-size: 1rem;
+  text-align: start;
+}
+
+#map{
+  flex: 1 1 10rem;
+  height: auto;
+  min-height: 10rem;
+  border-radius: 8px;
+  margin: 0;
+  
+}
+
+.city-info{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: stretch; 
+  margin-bottom: 1.5rem;
+}
+
+.city-info-tag{
+  flex: 1 1 20rem;
+  flex-wrap: wrap;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background-color: white;
+  
+}
+
+.city-info-tag h2{
+  color: #363636;
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+  text-align: start;
+}
+
+.city-info-tag h3{
+  font-size: 1rem;
+  color: #363636;
+  margin-bottom: 1rem;
+  width: fit-content;
+  margin: 1rem 0;
+  font-weight: 400;
+  /* box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px; */
+}
+
+.city-info-tag strong{
+  font-weight: 600;
+}
+
+.city-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  margin: -1.5rem;
+  padding: 1rem 1.5rem 1.5rem 1.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.cityscore{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: auto;
+}
+
+.cityscore p{
+  font-size: .9rem;
+  font-weight: 500;
+  margin: 0;
+  background-color: green;
+  padding: .2rem .8rem;
+  border-radius: 8px;
+  color: white;
+}
+
+/* ------------------------ population-density card ------------------------ */
+
+.population-density{
+  background-color: #F5F5FB;
+  border-radius: 8px;
+  color: #363636;
+  padding: 1rem;
+  white-space: nowrap;
+  /* box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px; */
+}
+
+.population-density p{
+  margin: 0;
+}
+
+.population-density .first-city{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.population-density .first-city .percentage{
+  width: 70%;
+  height: 8px;
+  /* background-color: green; */
+  border-radius: 5px;
+}
+
+/* ------------------------ info cards with emoji ------------------------ */
+
+.info-cards{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  color: #363636;
+}
+
+.info-card{
+  display: flex;
+  flex: 1 1 10rem;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: .5rem 1rem .8rem 1rem;
+  background-color: white;
+  border-radius: 8px;
+  background-color: #F5F5FB;
+}
+
+.info-card p{
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  font-weight: 400;
+  font-size: .85rem;
+  height: 100%;
+}
+
+.info-card .number{
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.emoji{
+  font-size: 1.6rem;
+}
+
+.comparison-container{
+  display: flex;
+  gap: .8rem;
+}
+
+.info-card .comparison {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.info-card .comparison-info{
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding-bottom: .5rem;
+}
+
+.info-card .comparison-line {
+  height: 6px;
+  border-radius: 5px;
+  margin: .1rem 0;
+}
+
+.info-card .comparison-text-container {
+  display: flex;
+  align-items: center;
+  padding-top: .5rem;
+}
+
+.city-cards .comparison-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  background-color: red;
+  border-radius: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.5rem;
+  text-align: center;
+  border: 1px solid rgb(85, 85, 85);
+  color: black;
+}
+
+.info-card .comparison-text {
+  font-weight: 500;
+  font-size: .8rem;
+}
+
+.comparison-table{
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+
+.comparison-table table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid transparent;
+  background-color: white;
+  border-radius: 8px;
+}
+
+.comparison-table {
+  width: 100%;
+  font-size: .95rem;
+}
+
+.comparison-table th,
+.comparison-table td {
+  text-align: center;
+}
+
+.comparison-table th {
+  background-color: #7572df;
+  color: white;
+  border-bottom: 0;
+  padding: 0.8rem 1.5rem;
+}
+
+.comparison-table td {
+  color: white;
+  font-weight: 600;
+  padding: .5rem 1rem;
+  border: .1px solid white;
+}
+
+.comparison-table td:first-child, 
+.comparison-table th:first-child {
+  text-align: left;
+  white-space: nowrap;
+  width: auto;
+}
+
+.comparison-table td:first-child {
+  color: #363636;
+  padding-right: 1rem;
+  font-size: .8rem;
+}
+
+.comparison-table tr:first-child th:first-child {
+  border-top-left-radius: 8px;
+  padding-left: 1.5rem;
+  text-align: left;
+}
+
+.comparison-table tr:first-child th:last-child {
+  border-top-right-radius: 8px;
+  padding-right: 1.5rem;
+}
+
+.comparison-table tr:last-child td:first-child {
+  border-bottom-left-radius: 8px;
+  border: none;
+}
+
+.comparison-table tr:last-child td:last-child {
+  border-bottom-right-radius: 8px;
+  border: none;
+}
+
+.comparison-table-title {
+  background-color: #BAD3E5;
+  padding: .5rem;
+}
+
+.comparison-table-description {
+  background-color: #B7E7B7;
+  padding: .5rem 1rem;
+  color: green !important;
+  font-weight: 500;
+}
+
+.comparison .description{
+  color: green;
+  font-weight: 500;
+  text-align: center;
+  background-color: #F5F5FB;
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+.city-info-container .chart-container{
+  height: 40vh;
+}
+
+/* ------------------------ Age repartition ------------------------ */
+
+.age-rep{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #7B8CCB;
+  border-radius: 8px;
+  padding: 1rem 2rem;
+}
+
+.age{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.age p{
+  font-size: .85rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.age .number{
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  padding-top: .5rem;
+}
+
+/* ------------------------ Temperatures Chart ------------------------ */
+
+.chart-container {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+#temperatures {
+  width: 100%;
+  height: 10rem;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 8px;
+}
+
+#ageDistributionChart{
+  width: 100%;
+  height: 10rem;
+  border-radius: 8px;
+  padding: 0;
+}
+
+.chart-container{
+  width: 100%;
+  height: 30rem;
+  position: relative;
+}
+
+/* ------------------------ City List - cityTable ------------------------ */
+
+#cityTable {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  border-radius: 8px;
+  font-size: .95rem;
+}
+
+.city-row {
+  border-bottom: 1px solid rgb(238, 238, 238);
+  cursor: pointer;
+  background-color: white;
+  color: rgb(92, 92, 92);
+}
+
+.city-row:hover {
+  color: #006CA2;
+  font-weight: 500;
+  background-color: rgb(230, 230, 230);
+}
+
+th, td {
+  padding: 0.6rem 1.5rem;
+  text-align: right;
+}
+
+th {
+  border-bottom: 1px solid rgb(219, 219, 219);
+  font-weight: 500;
+  padding: .8rem 1.5rem;
+  background-color:#7572df;
+  color: white;
+}
+
+#cityTable tr:first-child th:first-child {
+  border-top-left-radius: 8px;
+  padding-left: 1.5rem;
+  text-align: left;
+}
+
+#cityTable tr:first-child th:last-child {
+  border-top-right-radius: 8px;
+  padding-right: 1.5rem;
+}
+
+.city-row:last-child{
+  border-bottom: none;
+}
+
+.city-row td:first-child {
+  font-weight: 600;
+  padding-left: 1.5rem;
+  text-align: left;
+}
+
+#cityTable .city-row td:nth-child(4) {
+  color: green;
+  font-weight: 500;
+}
+
+.city-row .arrow {
+  width: 10px;
+  padding-left: 0;
+  color: rgb(187, 187, 187);
+}
+
+.city-row:hover .arrow {
+  color: #006CA2;
+}
+
+/* ------------------------ city-info-container : tab container ------------------------ */
+
+.hidden {
+  display: none;
+}
+
+.city-info-container{
+  padding: 1rem;
+  background-color: white;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.city-info-container h3{
+  color: #363636;
+  padding: 0;
+  padding-bottom: .2rem;
+  margin: 0;
+  margin-bottom: 1rem;
+  margin-right: 2rem;
+  font-weight: 400;
+  font-size: 1rem;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.city-info-container h3:hover{
+  color: #4c76ff;
+  margin: 0;
+  margin-bottom: 1rem;
+  margin-right: 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.city-info-container .active{
+  color: #1E3266;
+  font-weight: 500;
+  border-bottom: 2px solid #7572df;
+  transition: all .3s ease;
+}
+
+.city-info-container .active:hover{
+  color: #006CA2;
+  font-weight: 600;
+  border-bottom: 3px solid #006CA2;
+}
+
+.city-info-container .tabs{
+  display: flex;
+  flex-wrap: wrap;
+  padding-left: .5rem;
+}
+
+.break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+#loader{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.burger {
+  display: none;
+  margin-left: auto;
+}
+
+.burger i {
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #236CA2;
+}
+
+/* --------------------------------- Footer --------------------------------- */
+
+footer {
+  position: relative;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  color: rgb(92, 92, 92);
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+footer p{
+  padding: 1rem 1rem;
+}
+
+/* --------------------------------- Pop-up for comparison --------------------------------- */
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  max-height: 60%;
+  width: 70%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+  color: black;
+  z-index: 9998;
+  border-radius: 8px;
+  overflow: scroll;
+}
+
+.popup .close-btn {
+  position: absolute;
+  font-size: 1.2rem;
+  top: 1.7rem;
+  right: 1.5rem;
+  cursor: pointer;
+  z-index: 9999;
+  color: rgb(187, 187, 187);
+}
+
+.popup .close-btn:hover {
+  color: rgb(133, 133, 133);
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9998;
+  display: none;
+}
+
+.popup .search-container {
+  position: sticky;
+  top: 0;
+  background-color: rgb(238, 238, 238, .5);
+  padding: 1rem;
+  padding-right: 3.7rem;
+}
+
+.popup .search-icon {
+  left: 2.3rem;
+}
+
+.popup table{
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.popup table tr th{
+  border-radius: 0 !important;
+}
+
+.popup table tr:first-child th:first-child {
+  border-top-left-radius: 8px;
+  padding-left: 1.5rem;
+  text-align: left;
+}
+
+.popup table .arrow {
+  padding-right: 1rem;
+}
+
+/* --------------------------------- Comparison page --------------------------------- */
+
+.comparison .city-info-tag{
+  width: 50%;
+}
+
+#map2{
+  flex: 1 1 20rem;
+  height: auto;
+  min-height: 25rem;
+  border-radius: 8px;
+  margin: 0;
+}
+
+.city-comparison-title {
+  display: flex;
+  align-items: center;
+}
+
+.city-comparison-title h2{
+  margin-bottom: 0;
+}
+
+.city-comparison-title .comparison-letter {
+  font-weight: 600;
+  font-size: 1.2rem;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 1rem;
+}
+
+/* --------------------------------- Media Queries --------------------------------- */
+
+@media (max-width: 1199px) {
+}
+
+@media (max-width: 991px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .navigation {
+    width: auto;
+  }
+
+  .navigation ul {
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .navigation li {
+    margin: 0;
+  }
+
+  .navigation a {
+    width: max-content;
+  }
+
+  .main {
+    padding: 0 3rem 3rem 3rem;
+  }
+
+  .main-title {
+    align-items: center
+  }
+
+  .topbar {
+    position: relative;
+    margin: 0;
+  }
+}
+
+@media (max-width: 767px), (orientation: landscape) and (max-width: 767px) {
+  .main {
+    padding: 0 1rem 3rem 1rem;
+  }
+
+  .main-title{
+    flex-direction: column;
+    gap: 2rem;
+    margin: 2rem 0 1rem 0;
+  }
+
+  h1{
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  
+  h2{
+    font-size: 1.2rem;
+  }
+
+  .city-cards h3 {
+    padding: 0;
+  }
+
+  #info {
+    padding: 1rem 1.5rem;
+  }
+
+  td {
+    padding: 0.6rem .1rem;
+    font-size: 0.9rem;
+  }
+
+  th {
+    padding: .7rem 0 .7rem .1rem;
+    font-size: 0.9rem;
+  }
+
+  .search-container input {
+    width: 100%;
+  }
+  
+  #cityTable .city-row td:nth-child(2) {
+    display: none;
+  }
+
+  #cityTable tr:first-child th:nth-child(2) {
+    display: none;
+  }
+
+  #cityTable tr:first-child th:first-child {
+    padding-left: 1rem;
+  }
+
+  #cityTable .city-row td:first-child {
+    font-weight: 600;
+    padding-left: 1rem;
+  }
+
+  #cityTable .city-row td:last-child {
+    padding-right: 1rem;
+  }
+
+  #cityTable tr:first-child th:last-child {
+    padding-right: 1rem;
+  }
+
+  .city-row .arrow {
+    padding-left: .6rem;
+  }
+
+  .city-info-container h3{
+    margin-right: .5rem;
+    margin-bottom: 0;
+  }
+
+  .city-info-container h3:hover{
+    margin-right: .5rem;
+    margin-bottom: 0;
+  }
+
+  .city-info-container .tabs{
+    margin-bottom: 1rem;
+    justify-content: start;
+  }
+
+  .navigation {
+    display: none;
+    flex-direction: column;
+    width: auto;
+    position: fixed;
+    top: 4rem;
+    right: 0;
+    background-color: white;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    padding: .5rem 0;
+    border-radius: 8px;
+    margin: .5rem .5rem 0 0;
+  }
+
+  .navigation ul {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .navigation li {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    width: auto;
+  }
+
+  .navigation a {
+    text-align: left;
+    padding: .5rem 1rem;
+  }
+
+  .burger {
+    display: flex;
+    position: fixed;
+    top: .5rem;
+    right: .5rem;
+  }
+  
+  .header {
+    background-color: rgb(255, 255, 255, .9);
+    width: 100%;
+  }
+
+  .header a {
+    padding: 1rem .5rem;
+  }
+
+  #logo{
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .header span{
+    border-radius: 0 8px 8px 0;
+    margin: 0;
+    color: #1E3266;
+  }
+
+  .topbar{
+    position: relative;
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .burger .fa-bars{
+    background-color: rgb(255, 255, 255, 0.9);
+    border-radius: 30px;
+    padding: 15px;
+  }
+
+  .city-cards {
+    padding: 1rem;
+  }
+
+  .city-card {
+    min-width: 15rem;
+  }
+
+  .city-container .city-name {
+    margin: 0;
+    margin-top: .5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .featured-cities {
+    overflow: hidden;
+    overflow-x: scroll;
+    margin-bottom: 1rem;
+  } 
+
+  .chart-container{
+    width: 100%;
+    height: 50vh;
+    position: relative;
+  }
+
+  #temperatures{
+    padding: .5rem;
+    padding-right: 0;
+  }
+
+  #ageDistributionChart{
+    padding: 0;
+  }
+
+  .popup {
+    max-height: 80%;
+    width: 90%;
+  }
+
+  .popup .city-row td:nth-child(2) {
+    display: none;
+  }
+
+  .popup tr:first-child th:nth-child(2) {
+    display: none;
+  }
+
+  .popup tr:first-child th:first-child {
+    padding-left: 1rem !important;
+  }
+
+  .popup .city-row td:first-child {
+    font-weight: 600;
+    padding-left: 1rem;
+  }
+
+  .popup .city-row td:last-child {
+    padding-right: 1rem;
+  }
+
+  .popup tr:first-child th:last-child {
+    padding-right: 1rem;
+  }
+
+  .comparison-table td:first-child {
+    padding-right: .5rem;
+  }
+
+  .comparison-table td{
+    padding: .5rem;
+  }
+
+  .comparison-table tr:first-child th:first-child {
+    padding-left: .5rem;
+  }
+
+  .comparison-table tr:first-child th:last-child {
+    padding-right: .5rem;
+  }
+
+  .comparison-table th {
+    font-size: .8rem;
+    padding: .5rem 0;
+    max-width: 3rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .comparison-table td:first-child, 
+  .comparison-table th:first-child {
+    white-space: inherit;
+    min-width: 3rem;
+  }
+
+  .city-info-container{
+    padding: 1rem;
+  }
+
+  #comparison-btn {
+    width: 100%;
+  }
+}
+
+@media screen and (max-device-width: 896px) and (orientation: landscape) {
+  .chart-container{
+    width: 100%;
+    height: 70vh;
+    position: relative;
+  }
+} 
