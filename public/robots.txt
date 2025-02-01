@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://cityinfo.fr/api/sitemap
+Sitemap: https://cityinfo.fr/api/feed 
