@@ -1,6 +1,6 @@
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
 
-/* CSS Variables */
+/* CSS Variables and Base Styles */
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -17,7 +17,7 @@
 
 /* Grid background effect */
 :root::before {
-  --line: color-mix(in lch, canvasText 25%, transparent);
+  --line: color-mix(in lch, canvasText 15%, transparent);
   --size: 40px;
   content: '';
   height: 100vh;
@@ -32,9 +32,11 @@
     linear-gradient(var(--line) 1px, transparent 1px var(--size)) 0 -5vmin / var(
         --size
       ) var(--size);
-  mask: linear-gradient(-15deg, transparent 60%, white);
+  mask: linear-gradient(-15deg, transparent 30%, white);
   top: 0;
-  z-index: -1;
+  z-index: 1;
+  opacity: 0.3;
+  pointer-events: none;
 }
 
 /* Font faces */
@@ -64,16 +66,282 @@ body {
   font-weight: 400;
   line-height: 1.5;
   color: var(--foreground);
-  background-color: rgba(119, 115, 159, 0.5);
-  background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background: linear-gradient(-45deg, #1e2363, #263171, #384d8c, #415b9a, #294590, #0d2075);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+  position: relative;
+  z-index: 0;
+}
+
+/* Layout styles */
+.container {
+  display: flex;
+  position: relative;
+  z-index: 2;
+}
+
+.main {
+  flex-grow: 1;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Header styles */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  margin: 0 auto;
+}
+
+/* Logo styles */
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: white;
+}
+
+#logo {
+  width: 2.2rem;
+  height: 2.2rem;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.3));
+}
+
+.logo-link span {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 3px;
+  text-transform: none;
+}
+
+/* Explore button */
+.explore-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: rgb(255, 255, 255);
+  color: white;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.explore-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Hero section */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12rem 2rem 4rem;
+  background: transparent;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 1.5rem;
+  max-width: 800px;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-bottom: 5rem;
+}
+
+/* Search container */
+.search-container {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+#searchBar {
+  width: 100%;
+  padding: 1rem 1.8rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 50px;
+  background: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  color: black;
+  font-weight: 500;
+  font-family: 'Montserrat', sans-serif;
+}
+
+#searchBar::placeholder {
+  color: #959595;
+  font-weight: 500;
+}
+
+/* Popular cities */
+.popular-cities {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.popular-cities a {
+  padding: 0.5rem 1.25rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  color: white;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.popular-cities a:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Stats section */
+.stats {
+  display: flex;
+  gap: 4rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Content area */
+.content-area {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* City cards */
+.city-cards {
+  display: none;
+  width: 100%;
+}
+
+.city-cards:not(:empty) {
+  display: block;
+}
+
+/* Search results */
+.search-results {
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* City table */
+#cityTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: .95rem;
+}
+
+.city-row {
+  transition: background-color 0.2s;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  color: #666;
+}
+
+.city-row:hover {
+  background-color: #f5f5f5;
+  color: #006CA2;
+}
+
+#cityTable th {
+  background: white;
+  color: #666;
+  font-weight: 500;
+  text-align: left;
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+#cityTable td {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+#cityTable tr:last-child td {
+  border-bottom: none;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .stats {
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .popular-cities {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .search-container {
+    padding: 0 1rem;
+  }
+}
+
+/* Gradient animation */
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* Rest of your component styles */
@@ -98,7 +366,7 @@ p {
   background-repeat: no-repeat;
   background-attachment: fixed;
   height: 100vh;
-  background-color: rgba(119, 115, 159, 0.5);
+  background-color: transparent;
   overflow: auto;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -113,10 +381,11 @@ body {
   font-weight: 400;
   margin: 0;
   padding: 0;
-}
-
-.container {
-  display: flex; 
+  position: relative;
+  background: linear-gradient(-45deg, #1e2363, #263171, #384d8c, #415b9a, #294590, #0d2075);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  z-index: 0;
 }
 
 .topbar {
@@ -130,13 +399,6 @@ body {
   padding: 0;
   margin: 0 2rem 0 1rem;
   max-height: 100vh;
-}
-
-#logo {
-  width: 2.7rem;
-  height: 2.7rem;
-  margin-right: 1rem;
-  cursor: pointer;
 }
 
 .header a {
@@ -158,7 +420,6 @@ body {
 .navigation {
   display: flex;
   justify-content: start;
-  width: 100%;
   color: #808080;
 }
 
@@ -183,7 +444,6 @@ body {
   font-weight: 500;
   padding: .8rem 2rem;
   border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.7);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -212,8 +472,7 @@ body {
 
 .main{
   flex-grow: 1;
-  padding: 0 2rem 0 0;
-  padding-bottom: 4rem;
+  padding: 0;
   min-height: 100vh;
 }
 
@@ -222,47 +481,6 @@ body {
   justify-content: space-between;
   align-items: center;
   margin: 1.5rem 0;
-}
-
-/* ------------------------ Search bar ------------------------ */
-
-.search-container {
-  position: relative;
-}
-
-.search-icon {
-  position: absolute;
-  left: 1.2rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #959595;
-  font-size: .85rem;
-  z-index: 1;
-}
-
-.search-container input {
-  width: 17rem;
-  max-width: 100%;
-  padding: .6rem 0.2rem .6rem 3rem;
-  font-size: .9rem;
-  font-family: 'Montserrat', sans-serif;
-  box-sizing: border-box;
-  background: white;
-  border: none;
-  border-radius: 30px;
-  outline: none;
-  color: #959595;
-  transition: background 0.3s ease;
-  border: 1px solid #d8d8de;
-}
-
-.search-container input:focus {
-  border: 1px solid #c3d1ff;
-}
-
-#searchBar::placeholder {
-  color: #959595;
-  font-weight: 500;
 }
 
 /* ------------------------ Div Info ------------------------ */
@@ -285,29 +503,20 @@ body {
 
 /* ------------------------ City Cards ------------------------ */
 
-.city-cards {
-  flex: 1 1 15rem;
-  flex-wrap: wrap;
-  background-color: rgba(255, 255, 255, 0.7);
-  border-radius: 10px;
-  padding: 2rem;
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
-}
-
-.city-card {
-  flex: 1 1 15rem;
-  padding: 1.5rem;
-  background-color: white;
-  border-radius: 8px;
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
-  align-self: stretch;
-}
-
 .city-cards h3 {
   color: black;
   font-weight: 400;
   margin: 0;
   margin-bottom: 1.5rem;
+}
+
+.city-card {
+  flex: 1 1 15rem;
+  padding: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  align-self: stretch;
 }
 
 .city-card h4 {
@@ -357,6 +566,8 @@ body {
   border-radius: 8px;
   margin: 0;
   padding: 0;
+  background: white;
+  padding: 1rem;
 }
 
 .main-title{
@@ -379,10 +590,17 @@ h2 {
   margin: 0;
 }
 
-.category-title{
+.category-title {
   display: flex;
   justify-content: space-between;
-  color: black;
+  color: whitesmoke;
+  margin-top: 1.5rem;
+}
+
+.category-title h3 {
+  display: flex;
+  justify-content: space-between;
+  color: whitesmoke;
 }
 
 .city-image img {
@@ -395,14 +613,13 @@ h2 {
 }
 
 .city-container .city-name {
-  color: white;
-  font-size: 2rem;
-  text-align: center;
   font-weight: 600;
-  margin: 0;
-  padding: 0;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  color: black;
   margin-bottom: 2rem;
+  margin-top: 1rem;
+  max-width: 800px;
+  font-size: 1.5rem;
+  text-align: center;
 }
 
 /* ------------------------ Businesses ------------------------ */
@@ -502,8 +719,8 @@ h2 {
   flex-wrap: wrap;
   padding: 1.5rem;
   border-radius: 8px;
-  background-color: white;
-  
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
 }
 
 .city-info-tag h2{
@@ -918,7 +1135,6 @@ th {
   padding: 1rem;
   background-color: white;
   border-radius: 8px;
-  margin-bottom: 1.5rem;
 }
 
 .city-info-container h3{
@@ -1420,4 +1636,357 @@ footer p{
     height: 70vh;
     position: relative;
   }
-} 
+}
+
+/* Updated header styles */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  margin: 0 auto;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: white;
+}
+
+.explore-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.explore-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Add styles for the search results */
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 800px;
+  margin-top: 1rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.city-cards {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#cityTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.city-row {
+  transition: background-color 0.2s;
+}
+
+.city-row:hover {
+  background-color: #f5f5f5;
+}
+
+#cityTable th {
+  background: white;
+  color: #666;
+  font-weight: 500;
+  text-align: left;
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+#cityTable td {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+#cityTable tr:last-child td {
+  border-bottom: none;
+}
+
+/* Hero section styles */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12rem 2rem 4rem;
+  background: transparent;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 1.5rem;
+  max-width: 800px;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-bottom: 5rem;
+}
+
+/* Updated search container */
+.search-container {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 2rem;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Popular cities */
+.popular-cities {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.popular-cities a {
+  padding: 0.5rem 1.25rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  color: white;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.popular-cities a:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Stats section */
+.stats {
+  display: flex;
+  gap: 4rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .stats {
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .popular-cities {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .search-container {
+    padding: 0 1rem;
+  }
+}
+
+/* Add content area styles */
+.content-area {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Update search results styles */
+.search-results {
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Update city cards container */
+.city-cards {
+  width: 100%;
+}
+
+/* Update stats section */
+.stats {
+  display: flex;
+  gap: 4rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+/* Update search results styles */
+.search-results {
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* City actions */
+.city-actions {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.compare-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.compare-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Comparison popup */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  height: 100%;
+}
+
+.popup-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.popup-content h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+#comparison-search {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+#comparison-results {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.comparison-city {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.comparison-city:hover {
+  background-color: #f5f5f5;
+  color: #006CA2;
+}
+
+.popup-close {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 1rem;
+  background: #f5f5f5;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: background-color 0.2s;
+}
+
+.popup-close:hover {
+  background: #eee;
+}

@@ -9,6 +9,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { navigateBasedOnURL, setupEventListeners, setupBurgerMenu } from '../lib/utils/navigation';
 import Layout from '../components/Layout';
+import { displayCities } from '../lib/views/DisplayCities';
 
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
@@ -16,6 +17,19 @@ export default function Home() {
 
   useEffect(() => {
     setIsClient(true);
+    
+    // Add search functionality
+    const searchBar = document.getElementById('searchBar');
+    if (searchBar) {
+      let debounceTimer;
+      
+      searchBar.addEventListener('input', (e) => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          displayCities(e.target.value);
+        }, 300); // Debounce search for better performance
+      });
+    }
   }, []);
 
   useEffect(() => {

@@ -1,73 +1,76 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faBars, 
-  faList, 
-  faSearch, 
-  faShuffle, 
-  faArrowRight 
-} from '@fortawesome/free-solid-svg-icons';
-import { faStar } from '@fortawesome/free-regular-svg-icons';
+import { faCompass } from '@fortawesome/free-solid-svg-icons';
+import { displayRandomCity } from '../lib/views/DisplayRandomCity';
 
 export default function Layout({ children }) {
+  const handleExploreClick = async (e) => {
+    e.preventDefault();
+    await displayRandomCity();
+  };
+
   return (
     <div className="container">
-      <div className="topbar">
-        <div className="header">
-          <Link href="/">
+      <header className="header">
+        <div className="header-content">
+          <Link href="/" className="logo-link">
             <Image src="/logo.png" alt="Logo de CityInfo" id="logo" width={32} height={32} />
             <span>CityInfo</span>
           </Link>
+          <nav className="navigation">
+            <button onClick={handleExploreClick} className="explore-btn">
+              <FontAwesomeIcon icon={faCompass} />
+              Explorer
+            </button>
+          </nav>
         </div>
-        <nav className="navigation" aria-label="Primary Navigation">
-          <ul>
-            <li className="nav-item active" data-path="/" id="allCities">
-              <Link href="/" aria-label="All Cities">
-                <FontAwesomeIcon icon={faList} />Toutes les villes
-              </Link>
-            </li>
-            <li className="nav-item" data-path="/en-vedette" id="featuredCities">
-              <a href="/en-vedette" aria-label="Featured Cities">
-                <FontAwesomeIcon icon={faStar} />Villes en vedette
-              </a>
-            </li>
-            <li className="nav-item" id="randomCity" data-path="/random">
-              <a href="#" aria-label="Random City">
-                <FontAwesomeIcon icon={faShuffle} />Ville au hasard
-              </a>
-            </li>
-          </ul>
-        </nav>
-        <div id="burger" className="burger">
-          <FontAwesomeIcon icon={faBars} />
-        </div>
-      </div>
+      </header>
 
-      <div className="main">
-        <div className="main-title">
-          <h1 id="title">Données des villes de France</h1>
+      <main className="main">
+        <div className="hero">
+          <h1>Découvrez votre prochaine ville</h1>
+          <p className="subtitle">
+            Explorez plus de 32 000 villes françaises avec des données détaillées sur la
+            qualité de vie, la population et bien plus encore.
+          </p>
           <div className="search-container">
-            <span className="search-icon">
-              <FontAwesomeIcon icon={faSearch} />
-            </span>
-            <input type="text" id="searchBar" placeholder="Rechercher une ville" />
+            <input type="text" id="searchBar" placeholder="Rechercher une ville..." />
+          </div>
+          <div className="popular-cities">
+            <Link href="/city/Paris">Paris</Link>
+            <Link href="/city/Lyon">Lyon</Link>
+            <Link href="/city/Marseille">Marseille</Link>
+            <Link href="/city/Bordeaux">Bordeaux</Link>
+          </div>
+          <div className="content-area">
+            <div className="stats">
+              <div className="stat-item">
+                <span className="stat-number">32K+</span>
+                <span className="stat-label">Villes</span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-number">150M+</span>
+                <span className="stat-label">Données</span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-number">13</span>
+                <span className="stat-label">Régions</span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-number">101</span>
+                <span className="stat-label">Départements</span>
+              </div>
+            </div>
+            <div className="city-cards"></div>
           </div>
         </div>
 
-        <button id="comparison-btn" style={{ display: 'none' }}>
-          Comparer avec une autre ville <FontAwesomeIcon icon={faArrowRight} />
-        </button>
-
-        <div id="info" style={{ display: 'none' }}>
-          <p>
-            CityInfo est actuellement en phase bêta, mais référencie déjà plus de 32 000 villes
-            partout en France !
-          </p>
+        <div id="loader" style={{ display: 'none' }}>
+          <Image src="/loader.svg" alt="Loading..." width={32} height={32} />
         </div>
-
         {children}
-      </div>
+      </main>
     </div>
   );
 } 
