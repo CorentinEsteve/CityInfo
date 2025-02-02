@@ -11,7 +11,8 @@ module.exports = {
   },
   // Add image domains if you're using next/image
   images: {
-    domains: ['cdnjs.cloudflare.com', 'unpkg.com'],
+    domains: ['cdnjs.cloudflare.com', 'unpkg.com', 'images.pexels.com'],
     unoptimized: true
-  }
+  },
+  trailingSlash: false
 } 

@@ -92,17 +92,21 @@ export default function CityPage({ cityData }) {
 
 export async function getStaticPaths() {
   try {
-    // Fetch a list of cities (here we pre-build the first 10)
     const res = await fetch(
       'https://eu-west-2.aws.data.mongodb-api.com/app/villedefranceapp-uiuvw/endpoint/fetchCitiesByPopulationV4?searchTerm='
     );
     const cities = await res.json();
-    // Create paths using the city label (adjust the field name as needed)
-    const paths = cities.slice(0, 5).map(city => ({
-      params: { cityName: city['Libellé_x'].toString() }
+    
+    // Create paths for all cities, not just the first 5
+    const paths = cities.map(city => ({
+      params: { cityName: encodeURIComponent(city['Libellé_x']) }
     }));
 
-    return { paths, fallback: 'blocking' };
+    return {
+      paths,
+      // Use blocking to generate pages on-demand
+      fallback: 'blocking'
+    };
   } catch (error) {
     console.error('Error in getStaticPaths:', error);
     return { paths: [], fallback: 'blocking' };
@@ -110,15 +114,20 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
-  const { cityName } = params;
   try {
-    // Dynamically import the helper in case it uses any browser-specific API.
+    const cityName = decodeURIComponent(params.cityName);
     const { fetchCityData } = await import('../../lib/utils/FetchCityData');
     const cityData = await fetchCityData(cityName);
+    
     if (!cityData) {
       return { notFound: true };
     }
-    return { props: { cityData } };
+
+    return {
+      props: { cityData },
+      // Revalidate every hour
+      revalidate: 3600
+    };
   } catch (error) {
     console.error('Error in getStaticProps:', error);
     return { notFound: true };
