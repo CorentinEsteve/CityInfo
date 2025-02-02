@@ -138,7 +138,7 @@ body {
   align-items: center;
   text-align: center;
   justify-content: center;
-  padding: 0;
+  padding: 10rem 1rem;
   background: transparent;
 }
 
@@ -159,16 +159,23 @@ body {
 
 /* Search container */
 .search-container {
-  width: 100%;
+  /* width: 100%; */
   max-width: 600px;
   margin-bottom: 2rem;
   position: relative;
 }
 
+.search-icon {
+  position: absolute;
+  left: 2.3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #959595;
+  z-index: 1;
+}
+
 #searchBar {
-  width: calc(100% - 3.6rem);
-  padding: 1rem 1.8rem;
-  font-size: 1.1rem;
+  /* width: 100%; */
   border: none;
   border-radius: 50px;
   background: white;
@@ -176,6 +183,9 @@ body {
   color: black;
   font-weight: 500;
   font-family: 'Montserrat', sans-serif;
+  padding-left: 40px;
+  padding: .8rem 1.5rem .8rem 3rem;
+  font-size: 1rem;
 }
 
 #searchBar::placeholder {
@@ -191,12 +201,15 @@ body {
 }
 
 .popular-cities a {
-  padding: 0.5rem 1.25rem;
-  background: rgba(255, 255, 255, 0.15);
+  padding: 0.6rem 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 20px;
   color: white;
-  font-weight: 500;
-  transition: background-color 0.2s;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .popular-cities a:hover {
@@ -1483,10 +1496,6 @@ footer p{
     padding: .7rem 0 .7rem .1rem;
     font-size: 0.9rem;
   }
-
-  .search-container input {
-    width: 100%;
-  }
   
   #cityTable .city-row td:nth-child(2) {
     display: none;
@@ -1960,7 +1969,7 @@ footer p{
   }
 
   .hero {
-    padding: 1rem;
+    padding: 10rem 1rem;
   }
 
   #logo {
@@ -2009,12 +2018,6 @@ footer p{
   .search-container {
     padding: 0 1rem;
     margin-bottom: 1rem;
-  }
-
-  #searchBar {
-      width: 100%;
-      padding: .8rem 1.5rem .7rem 1.5rem;
-      font-size: 1rem;
   }
 
   .city-actions {
