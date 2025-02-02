@@ -52,7 +52,7 @@ export default function Layout({ children }) {
                 <span className="stat-label">Villes</span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">150M+</span>
+                <span className="stat-number">15M+</span>
                 <span className="stat-label">Données</span>
               </div>
               <div className="stat-item">
@@ -60,7 +60,7 @@ export default function Layout({ children }) {
                 <span className="stat-label">Régions</span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">101</span>
+                <span className="stat-number">96</span>
                 <span className="stat-label">Départements</span>
               </div>
             </div>
