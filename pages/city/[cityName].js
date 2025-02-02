@@ -98,7 +98,7 @@ export async function getStaticPaths() {
     );
     const cities = await res.json();
     // Create paths using the city label (adjust the field name as needed)
-    const paths = cities.slice(0, 100).map(city => ({
+    const paths = cities.slice(0, 5).map(city => ({
       params: { cityName: city['Libellé_x'].toString() }
     }));
 
