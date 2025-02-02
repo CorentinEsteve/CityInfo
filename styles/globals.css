@@ -184,7 +184,7 @@ body {
   font-weight: 500;
   font-family: 'Montserrat', sans-serif;
   padding-left: 40px;
-  padding: .8rem 1.5rem .8rem 3rem;
+  padding: .8rem 1.5rem .8rem 4.5rem;
   font-size: 1rem;
 }
 
@@ -1839,7 +1839,6 @@ footer p{
 
 .search-container input {
   width: 100%;
-  padding: 1.25rem 1.5rem;
   font-size: 1.1rem;
   border: none;
   border-radius: 12px;
@@ -2009,6 +2008,7 @@ footer p{
     font-size: .8rem;
     padding: 0;
     margin: 0 -1rem;
+    margin-bottom: 3rem;
   }
 
   .subtitle {
@@ -2078,4 +2078,65 @@ footer p{
 *::before,
 *::after {
   box-sizing: border-box; /* Include padding and border in element's total width and height */
+}
+
+.city-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 1rem 2rem 1rem;
+}
+
+.city-container .city-name {
+  font-weight: 600;
+  color: black;
+  max-width: 800px;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.compare-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(117, 114, 223, 0.1);
+  color: #4c5785;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: all 0.2s;
+  border: 1px solid #4c578526;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: 'Montserrat', sans-serif;
+  white-space: nowrap;
+}
+
+.compare-btn:hover {
+  background: rgba(117, 114, 223, 0.2);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 767px) {
+  .city-header-flex {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 0;
+  }
+
+  .city-container .city-name {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .compare-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  #searchBar{
+    padding: .8rem 1.5rem .8rem 3.5rem;
+  }
 }
