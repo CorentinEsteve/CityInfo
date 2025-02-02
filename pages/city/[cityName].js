@@ -7,9 +7,10 @@ import { displaySingleCity } from '../../lib/views/DisplaySingleCity';
 import { setupEventListeners, setupBurgerMenu } from '../../lib/utils/navigation';
 import Image from 'next/image';
 
-export default function CityPage() {
+export default function CityPage({ cityData }) {
   const router = useRouter();
-  const { cityName } = router.query;
+  // Get city name from pre-fetched data rather than router query
+  const cityName = cityData.cityName;
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -22,12 +23,13 @@ export default function CityPage() {
     async function initialize() {
       try {
         await new Promise(resolve => setTimeout(resolve, 100));
-        
+
         setupEventListeners();
         setupBurgerMenu();
-        
-        await displaySingleCity(decodeURIComponent(cityName));
-        
+
+        // Pass the pre-fetched data to avoid fetching it again:
+        await displaySingleCity(cityName, cityData);
+
         // Show comparison button on city pages
         const comparisonBtn = document.getElementById('comparison-btn');
         if (comparisonBtn) comparisonBtn.style.display = 'block';
@@ -38,7 +40,7 @@ export default function CityPage() {
     }
 
     initialize();
-  }, [cityName, router, isClient]);
+  }, [cityName, router, isClient, cityData]);
 
   if (!isClient) return null;
 
@@ -82,4 +84,43 @@ export default function CityPage() {
       </Layout>
     </>
   );
+}
+
+// -------------------------
+// Add SSG support:
+// -------------------------
+
+export async function getStaticPaths() {
+  try {
+    // Fetch a list of cities (here we pre-build the first 10)
+    const res = await fetch(
+      'https://eu-west-2.aws.data.mongodb-api.com/app/villedefranceapp-uiuvw/endpoint/fetchCitiesByPopulationV4?searchTerm='
+    );
+    const cities = await res.json();
+    // Create paths using the city label (adjust the field name as needed)
+    const paths = cities.slice(0, 100).map(city => ({
+      params: { cityName: city['Libellé_x'].toString() }
+    }));
+
+    return { paths, fallback: 'blocking' };
+  } catch (error) {
+    console.error('Error in getStaticPaths:', error);
+    return { paths: [], fallback: 'blocking' };
+  }
+}
+
+export async function getStaticProps({ params }) {
+  const { cityName } = params;
+  try {
+    // Dynamically import the helper in case it uses any browser-specific API.
+    const { fetchCityData } = await import('../../lib/utils/FetchCityData');
+    const cityData = await fetchCityData(cityName);
+    if (!cityData) {
+      return { notFound: true };
+    }
+    return { props: { cityData } };
+  } catch (error) {
+    console.error('Error in getStaticProps:', error);
+    return { notFound: true };
+  }
 } 
