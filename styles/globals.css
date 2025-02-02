@@ -2129,4 +2129,8 @@ footer p{
   #searchBar{
     padding: .8rem 1.5rem .8rem 3.5rem;
   }
+
+  .city-info-tag  {
+    padding: 1rem;
+  }
 }
