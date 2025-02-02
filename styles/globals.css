@@ -188,7 +188,7 @@ body {
 }
 
 #searchBar::placeholder {
-  color: #959595;
+  color: #717171;
   font-weight: 500;
 }
 
@@ -598,6 +598,7 @@ h2 {
   justify-content: space-between;
   color: whitesmoke;
   align-items: center;
+
 }
 
 .category-title h3 {
@@ -743,14 +744,25 @@ h2 {
   text-align: flex-start;
 }
 
-.city-info-tag h3{
+.city-info-tag .city-details {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem 0;
+  gap: .2rem;
+}
+
+.single-city .city-details {
+  margin: 0;
+  margin-bottom: 1rem;
+}
+
+.city-info-tag .city-details p{
   font-size: 1rem;
   color: #363636;
   margin-bottom: 1rem;
   width: fit-content;
-  margin: 1rem 0;
+  margin: 0;
   font-weight: 400;
-  /* box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px; */
 }
 
 .city-info-tag strong{
@@ -892,14 +904,14 @@ h2 {
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  font-size: 1rem;
-  border-radius: 8px;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-right: 0.5rem;
+  font-size: 1.2rem;
+  border-radius: 80px;
+  width: 3rem;
+  height: 3rem;
+  margin-right: 1rem;
   text-align: center;
-  border: 1px solid rgb(241, 241, 241);
-  color: rgb(45, 45, 45);
+  border: 2px solid rgb(241, 241, 241);
+  color: white;
 }
 
 .info-card .comparison-text {
@@ -917,7 +929,7 @@ h2 {
   border-collapse: separate;
   border-spacing: 0;
   margin: 1.5rem 0;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.85);
   border-radius: 12px;
   overflow: hidden;
   backdrop-filter: blur(10px);
@@ -954,12 +966,12 @@ h2 {
 
 /* Better value indicator */
 .comparison-table td[style*="background-color: #68b36b"] {
-  color: rgba(104, 179, 107, 1) !important;
+  color: green !important;
 }
 
 /* Worse value indicator */
 .comparison-table td[style*="background-color: #ff6f61"] {
-  color: rgba(255, 111, 97, 1) !important;
+  color: red !important;
 }
 
 /* Equal value indicator */
@@ -974,6 +986,7 @@ h2 {
 
 .comparison-table th,
 .comparison-table td {
+  color: black;
   text-align: center;
 }
 
@@ -983,7 +996,7 @@ h2 {
 }
 
 .comparison-table td {
-  color: white;
+  color: black;
   font-weight: 600;
   padding: .5rem 1rem;
 }
@@ -1413,13 +1426,6 @@ footer p{
   margin-bottom: 0;
 }
 
-.city-comparison-title .comparison-letter {
-  font-weight: 600;
-  font-size: 1.2rem;
-  width: 2rem;
-  height: 2rem;
-  margin-right: 1rem;
-}
 
 /* --------------------------------- Media Queries --------------------------------- */
 
@@ -2070,7 +2076,7 @@ footer p{
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin: 1rem 1rem 2rem 1rem;
+  margin: .5rem 0 1.5rem 1rem;
 }
 
 .city-container .city-name {
