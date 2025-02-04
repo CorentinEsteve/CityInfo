@@ -6,6 +6,7 @@ import Layout from '../../components/Layout';
 import { displaySingleCity } from '../../lib/views/DisplaySingleCity';
 import { setupEventListeners, setupBurgerMenu } from '../../lib/utils/navigation';
 import Image from 'next/image';
+import { getAllCities } from '../../lib/cities';
 
 export default function CityPage({ cityData }) {
   const router = useRouter();
@@ -92,19 +93,13 @@ export default function CityPage({ cityData }) {
 
 export async function getStaticPaths() {
   try {
-    const res = await fetch(
-      'https://eu-west-2.aws.data.mongodb-api.com/app/villedefranceapp-uiuvw/endpoint/fetchCitiesByPopulationV4?searchTerm='
-    );
-    const cities = await res.json();
-    
-    // Create paths for all cities, not just the first 5
+    const cities = await getAllCities();
     const paths = cities.map(city => ({
-      params: { cityName: encodeURIComponent(city['Libellé_x']) }
+      params: { cityName: encodeURIComponent(city.name) }
     }));
 
     return {
       paths,
-      // Use blocking to generate pages on-demand
       fallback: 'blocking'
     };
   } catch (error) {
