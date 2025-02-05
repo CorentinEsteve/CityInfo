@@ -196,7 +196,7 @@ body {
 .popular-cities {
   display: flex;
   gap: 1rem;
-  margin-bottom: 4rem;
+  margin-bottom: 2rem;
 }
 
 .popular-cities a {
@@ -1883,7 +1883,7 @@ footer p{
 .popular-cities {
   display: flex;
   gap: 1rem;
-  margin-bottom: 4rem;
+  margin-bottom: 2rem;
 }
 
 .popular-cities a {
@@ -2041,7 +2041,7 @@ footer p{
   }
 
   .search-container {
-    padding: 0 1rem;
+    padding: 0 .5rem;
     margin-bottom: 1rem;
   }
 
