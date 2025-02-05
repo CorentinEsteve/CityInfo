@@ -1,4 +1,11 @@
-module.exports = {
+const withSitemap = require('next-sitemap')({
+  siteUrl: 'https://cityinfo.fr',
+  generateRobotsTxt: true,
+  changefreq: 'daily',
+  priority: 0.7
+});
+
+module.exports = withSitemap({
   eslint: {
     // Don't run ESLint during builds
     ignoreDuringBuilds: true
@@ -64,4 +71,12 @@ module.exports = {
       },
     ];
   },
-} 
+  async rewrites() {
+    return [
+      {
+        source: '/sitemap.xml',
+        destination: '/api/sitemap',
+      },
+    ];
+  },
+}); 
