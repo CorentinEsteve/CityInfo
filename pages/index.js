@@ -6,6 +6,7 @@ import { navigateBasedOnURL, setupEventListeners, setupBurgerMenu } from '../lib
 import Layout from '../components/Layout';
 import { displayCities } from '../lib/views/DisplayCities';
 import { useRouter } from 'next/router';
+import SeoHead from '../components/SeoHead';
 
 export default function Home() {
   const router = useRouter();
@@ -60,49 +61,20 @@ export default function Home() {
 
   return (
     <>
-      <Head>
-        {city ? (
-          <>
-            <title>{`${city} - Données et Statistiques | CityInfo`}</title>
-            <meta name="title" content={`${city} - Données et Statistiques | CityInfo`} />
-            <meta
-              name="description"
-              content={`Découvrez les données démographiques, économiques et environnementales de ${city}. Population, emploi, éducation, transport et plus encore sur CityInfo.`}
-            />
-            <link rel="canonical" href={`https://cityinfo.fr/city/${encodeURIComponent(city)}`} />
-          </>
-        ) : (
-          <>
-            <title>CityInfo | Données des Villes de France</title>
-            <meta name="title" content="Données des Villes de France | CityInfo" />
-            <meta
-              name="description"
-              content="Découvrez les données démographiques, économiques et environnementales des villes de France sur CityInfo."
-            />
-            <meta
-              name="keywords"
-              content="Données démographiques, Villes de France, Population, Code postal, Densité d'habitants, Salaire moyen par ville, Répartition des âges, Utilisation des transports en commun, Criminalité, Températures annuelles par mois, Produits AOP, commune, Type de logement, Éducation, Informations, Statistiques, urbaines, Carte de France, Explorer les villes françaises, Comparaison, Meilleures villes de France, Découvrir la France"
-            />
-            <meta name="robots" content="index, follow" />
-            <meta name="author" content="Corentin Esteve" />
-            <link rel="canonical" href="https://cityinfo.fr" />
-            <link rel="shortcut icon" href="/logo.ico" />
-            <link rel="icon" href="/logo.png" />
-            <link rel="apple-touch-icon" href="/logo.png" />
-            <meta property="og:title" content="CityInfo | Données des Villes de France" />
-            <meta property="og:description" content="Découvrez les données démographiques, économiques et environnementales des villes de France sur CityInfo." />
-            <meta property="og:image" content="https://cityinfo.fr/og-image.jpg" />
-            <meta property="og:url" content="https://cityinfo.fr" />
-            <meta name="twitter:card" content="summary_large_image" />
-            <html lang="fr" />
-            <meta property="og:locale" content="fr_FR" />
-            <link rel="alternate" hreflang="fr" href="https://cityinfo.fr" />
-            <link rel="manifest" href="/manifest.json" />
-            <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-            <link rel="preconnect" href="https://unpkg.com" />
-          </>
-        )}
-      </Head>
+      {city ? (
+        <SeoHead
+          city={city}
+          title={`${city} - Données et Statistiques | CityInfo`}
+          description={`Découvrez les données démographiques, économiques et environnementales de ${city}. Population, emploi, éducation, transport et plus encore sur CityInfo.`}
+          canonicalUrl={`https://cityinfo.fr/city/${encodeURIComponent(city)}`}
+        />
+      ) : (
+        <SeoHead
+          title="CityInfo | Données des Villes de France"
+          description="Découvrez les données démographiques, économiques et environnementales des villes de France sur CityInfo."
+          canonicalUrl="https://cityinfo.fr"
+        />
+      )}
 
       {/* Google tag (gtag.js) */}
       <Script async src="https://www.googletagmanager.com/gtag/js?id=G-NYY9D955EY" />

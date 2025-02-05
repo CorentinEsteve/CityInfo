@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-import Head from 'next/head';
+import SeoHead from '../../components/SeoHead';
 import Script from 'next/script';
 import Layout from '../../components/Layout';
-import { displaySingleCity } from '../../lib/views/DisplaySingleCity';
+import { displaySingleCity, generateStructuredData } from '../../lib/views/DisplaySingleCity';
 import { setupEventListeners, setupBurgerMenu } from '../../lib/utils/navigation';
 import Image from 'next/image';
 import { getAllCities } from '../../lib/cities';
@@ -45,15 +45,18 @@ export default function CityPage({ cityData }) {
 
   if (!isClient) return null;
 
+  // Generate structured data for SEO
+  const structuredData = generateStructuredData(cityData);
+
   return (
     <>
-      <Head>
-        <title>CityInfo | Ville de {cityName || ''}</title>
-        <meta
-          name="description"
-          content={`Découvrez les données démographiques, économiques et environnementales de ${cityName || ''} sur CityInfo.`}
-        />
-      </Head>
+      <SeoHead 
+         city={cityName}
+         title={`CityInfo | Ville de ${cityName}`}
+         description={`Découvrez les données démographiques, économiques et environnementales de ${cityName} sur CityInfo.`}
+         canonicalUrl={`https://cityinfo.fr/city/${encodeURIComponent(cityName)}`}
+         structuredData={structuredData}
+      />
 
       {/* External scripts */}
       <link
@@ -167,30 +170,10 @@ export default function CityPage({ cityData }) {
 // -------------------------
 
 export async function getStaticPaths() {
-  try {
-    const cities = await getAllCities();
-    // Only pre-generate the most important cities at build time
-    const importantCities = ['Paris', 'Lyon', 'Marseille'];
-    const paths = importantCities.map(cityName => ({
-      params: { cityName }
-    }));
-
-    return {
-      paths,
-      fallback: 'blocking'
-    };
-  } catch (error) {
-    console.error('Error in getStaticPaths:', error);
-    // Return minimal set of paths if there's an error
-    return {
-      paths: [
-        { params: { cityName: 'Paris' } },
-        { params: { cityName: 'Lyon' } },
-        { params: { cityName: 'Marseille' } }
-      ],
-      fallback: 'blocking'
-    };
-  }
+  return {
+    paths: [],
+    fallback: 'blocking'
+  };
 }
 
 export async function getStaticProps({ params }) {
