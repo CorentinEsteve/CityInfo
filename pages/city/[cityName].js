@@ -53,13 +53,6 @@ export default function CityPage({ cityData }) {
           name="description"
           content={`Découvrez les données démographiques, économiques et environnementales de ${cityName || ''} sur CityInfo.`}
         />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-          integrity="sha512-p0aQJ/5w1kZsRygXLcG+39xWQVnx/KzaccTVB6qmF+hXZlLvyjhzr3wHVKvn0xgmUGSbnaY76a0Od2gfaFUgVw=="
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
       </Head>
 
       {/* External scripts */}

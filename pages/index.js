@@ -25,7 +25,7 @@ export default function Home() {
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(() => {
           displayCities(e.target.value);
-        }, 300); // Debounce search for better performance
+        }, 300);
       });
     }
   }, []);
@@ -40,7 +40,6 @@ export default function Home() {
         
         setupEventListeners();
         setupBurgerMenu();
-        
         const path = window.location.pathname;
         await navigateBasedOnURL(path);
         
@@ -63,7 +62,6 @@ export default function Home() {
     <>
       <Head>
         {city ? (
-          // Dynamic meta tags for city pages
           <>
             <title>{`${city} - Données et Statistiques | CityInfo`}</title>
             <meta name="title" content={`${city} - Données et Statistiques | CityInfo`} />
@@ -74,7 +72,6 @@ export default function Home() {
             <link rel="canonical" href={`https://cityinfo.fr/city/${encodeURIComponent(city)}`} />
           </>
         ) : (
-          // Existing meta tags for homepage
           <>
             <title>CityInfo | Données des Villes de France</title>
             <meta name="title" content="Données des Villes de France | CityInfo" />
@@ -92,13 +89,6 @@ export default function Home() {
             <link rel="shortcut icon" href="/logo.ico" />
             <link rel="icon" href="/logo.png" />
             <link rel="apple-touch-icon" href="/logo.png" />
-            <link
-              rel="stylesheet"
-              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-              integrity="sha512-p0aQJ/5w1kZsRygXLcG+39xWQVnx/KzaccTVB6qmF+hXZlLvyjhzr3wHVKvn0xgmUGSbnaY76a0Od2gfaFUgVw=="
-              crossOrigin="anonymous"
-              referrerPolicy="no-referrer"
-            />
             <meta property="og:title" content="CityInfo | Données des Villes de France" />
             <meta property="og:description" content="Découvrez les données démographiques, économiques et environnementales des villes de France sur CityInfo." />
             <meta property="og:image" content="https://cityinfo.fr/og-image.jpg" />
@@ -126,12 +116,6 @@ export default function Home() {
       </Script>
 
       {/* External scripts */}
-      <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-        crossOrigin=""
-      />
       <Script
         src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="

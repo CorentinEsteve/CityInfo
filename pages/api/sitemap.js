@@ -2,7 +2,7 @@ import { getAllCities } from '../../lib/cities';
 
 export default async function handler(req, res) {
   res.setHeader("Content-Type", "text/xml");
-  const baseUrl = 'https://www.yourdomain.com';
+  const baseUrl = 'https://cityinfo.fr';
 
   // Retrieve all cities – update this function to fetch your actual data.
   const cities = await getAllCities();
@@ -11,8 +11,8 @@ export default async function handler(req, res) {
     .map(city => {
       return `
         <url>
-          <loc>${baseUrl}/${encodeURIComponent(city)}</loc>
-          <changefreq>daily</changefreq>
+          <loc>${baseUrl}/city/${encodeURIComponent(city.name)}</loc>
+          <changefreq>weekly</changefreq>
           <priority>0.8</priority>
         </url>
       `;
@@ -21,6 +21,11 @@ export default async function handler(req, res) {
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url>
+        <loc>${baseUrl}</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+      </url>
       ${urls}
     </urlset>`;
 
