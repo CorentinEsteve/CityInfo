@@ -172,9 +172,7 @@ export async function getStaticPaths() {
     // Only pre-generate the most important cities at build time
     const importantCities = ['Paris', 'Lyon', 'Marseille'];
     const paths = importantCities.map(cityName => ({
-      params: { 
-        cityName: encodeURIComponent(cityName)
-      }
+      params: { cityName }
     }));
 
     return {
