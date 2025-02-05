@@ -41,7 +41,7 @@ module.exports = {
             key: 'Content-Security-Policy',
             value:
               "default-src 'self'; " +
-              "script-src 'self' 'unsafe-eval' https://cityinfo.fr https://unpkg.com https://cdn.jsdelivr.net; " +
+              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://cityinfo.fr https://unpkg.com https://cdn.jsdelivr.net https://www.googletagmanager.com; " +
               "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com; " +
               "img-src 'self' data: https:; " +
               "connect-src 'self' https://trueway-matrix.p.rapidapi.com https://api.pexels.com https://eu-west-2.aws.data.mongodb-api.com https://services.cloud.mongodb.com https://eu-west-2.aws.services.cloud.mongodb.com; " +
