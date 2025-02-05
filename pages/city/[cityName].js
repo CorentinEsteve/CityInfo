@@ -71,10 +71,92 @@ export default function CityPage({ cityData }) {
       <Script src="https://unpkg.com/realm-web" />
 
       <Layout>
-        <div id="loader" style={{ display: 'none' }}>
-          <Image src="/loader.svg" alt="Loading..." width={32} height={32} />
-        </div>
-        <div className="city-cards"></div>
+        <section id="city-details">
+          <header>
+            <h1>Données et Statistiques pour {cityName}</h1>
+            <p>
+              Découvrez en détails les informations essentielles sur {cityName}, incluant la démographie, l'économie, l'éducation et bien d'autres aspects fondamentaux.
+            </p>
+          </header>
+  
+          <div id="loader" style={{ display: 'none' }}>
+            <Image src="/loader.svg" alt="Loading..." width={32} height={32} />
+          </div>
+  
+          <div className="city-cards"></div>
+  
+          <article>
+            <h2>À propos de {cityName}</h2>
+            <p>
+              Découvrez les atouts et caractéristiques de {cityName} à travers nos analyses détaillées.
+            </p>
+
+            <div className="article-grid">
+              <div className="article-section">
+                <h3>Dynamisme</h3>
+                <p>
+                  {cityData.populationEvolution > 2 
+                    ? `${cityName} est en forte croissance démographique (+${cityData.populationEvolution}%).`
+                    : cityData.populationEvolution > 0
+                    ? `La population de ${cityName} est en légère augmentation.`
+                    : `${cityName} connaît une baisse démographique.`
+                  }
+                  {' '}
+                  {cityData.partMoins25 > 35
+                    ? "C'est une ville particulièrement jeune"
+                    : cityData.partMoins25 > 25
+                    ? "La population est relativement jeune"
+                    : "La population est plutôt âgée"
+                  }, avec un taux d'activité {
+                    cityData.tauxActivite > 75 ? "très élevé" :
+                    cityData.tauxActivite > 65 ? "dans la moyenne" : "modéré"
+                  }.
+                </p>
+              </div>
+
+              <div className="article-section">
+                <h3>Emploi et Formation</h3>
+                <p>
+                  Le niveau de formation est {
+                    cityData.partBac2 + cityData.partBac3Bac4 + cityData.partBac5Plus > 45
+                    ? "très élevé" :
+                    cityData.partBac2 + cityData.partBac3Bac4 + cityData.partBac5Plus > 30
+                    ? "supérieur à la moyenne" :
+                    "dans la moyenne nationale"
+                  }. Les salaires sont {
+                    cityData.salaireMoyen > 18 ? "nettement supérieurs" :
+                    cityData.salaireMoyen > 15 ? "légèrement supérieurs" :
+                    "proches"
+                  } à la moyenne nationale
+                  {cityData.tauxChomage < 8 
+                    ? ", avec un faible taux de chômage." 
+                    : "."}
+                </p>
+              </div>
+
+              <div className="article-section">
+                <h3>Cadre de Vie</h3>
+                <p>
+                  {cityData.logementMaison > 75
+                    ? "Ville très résidentielle, principalement composée de maisons"
+                    : cityData.logementMaison > 50
+                    ? "Ville à dominante résidentielle"
+                    : "Environnement urbain mixte"
+                  }. {
+                    cityData.partActifTransport > 25
+                    ? "Excellente desserte en transports en commun"
+                    : cityData.partActifTransport > 15
+                    ? "Bonne desserte en transports en commun"
+                    : "Les déplacements se font principalement en voiture"
+                  }
+                  {cityData.logementSurOccupation > 15 
+                    ? ", avec une forte pression immobilière." 
+                    : "."}
+                </p>
+              </div>
+            </div>
+          </article>
+        </section>
       </Layout>
     </>
   );

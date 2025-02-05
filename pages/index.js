@@ -125,10 +125,68 @@ export default function Home() {
       <Script src="https://unpkg.com/realm-web" />
 
       <Layout>
-        <div id="loader" style={{ display: 'none' }}>
-          <Image src="/loader.svg" alt="Loading..." width={32} height={32} />
-        </div>
-        <div className="city-cards"></div>
+        <section id="main-content">
+          <header className="header-main">
+            <h1>Données des Villes Françaises</h1>
+            <p>
+              Explorez et comparez les statistiques détaillées de plus de 32 000 villes françaises pour découvrir celle qui correspond le mieux à vos attentes.
+            </p>
+          </header>
+  
+          <div id="loader" style={{ display: 'none' }}>
+            <Image src="/loader.svg" alt="Loading..." width={32} height={32} />
+          </div>
+  
+          <div className="city-cards"></div>
+  
+          <article className="seo-content">
+            <div className="article-image">
+              <Image 
+                src="/map-image.png" 
+                alt="Carte de France avec points représentant les villes" 
+                width={800} 
+                height={450}
+                className="feature-image"
+              />
+            </div>
+
+            <h2>Pourquoi choisir CityInfo?</h2>
+            <p>
+              CityInfo fournit une analyse complète – de la démographie à l'éducation, en passant par la santé et le logement – afin de vous aider à prendre des décisions éclairées.
+            </p>
+
+            <div className="article-grid">
+              <div className="article-section">
+                <h3>Données Démographiques</h3>
+                <p>
+                  Accédez aux statistiques détaillées sur la population, la répartition des âges et l'évolution démographique de chaque ville française.
+                </p>
+              </div>
+
+              <div className="article-section">
+                <h3>Qualité de Vie</h3>
+                <p>
+                  Découvrez les infrastructures de santé, les établissements scolaires et les équipements sportifs disponibles dans chaque commune.
+                </p>
+              </div>
+
+              <div className="article-section">
+                <h3>Économie Locale</h3>
+                <p>
+                  Analysez le marché de l'emploi, les salaires moyens et le dynamisme économique de chaque territoire.
+                </p>
+              </div>
+            </div>
+
+            <div className="methodology">
+              <h3>Notre Méthodologie</h3>
+              <p>
+                Nos données sont issues de sources officielles comme l'INSEE et mises à jour régulièrement. Nous améliorons continuellement 
+                la précision de nos analyses pour vous offrir la vue la plus pertinente possible des villes françaises.
+              </p>
+            </div>
+          </article>
+        </section>
       </Layout>
       <footer>
         <p>&copy; CityInfo.fr | Corentin Esteve 2023. Tous droits réservés. Données : Insee 2020 à 2023.</p>
