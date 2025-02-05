@@ -49,6 +49,15 @@ module.exports = {
           },
         ],
       },
+      {
+        source: '/api/sitemap',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/xml',
+          },
+        ],
+      },
     ];
   },
 } 
