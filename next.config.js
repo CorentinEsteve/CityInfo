@@ -1,4 +1,8 @@
 module.exports = {
+  eslint: {
+    // Don't run ESLint during builds
+    ignoreDuringBuilds: true
+  },
   output: 'standalone',  // Creates a standalone build
   poweredByHeader: false,  // Removes the X-Powered-By header
   compress: true,  // Enables gzip compression

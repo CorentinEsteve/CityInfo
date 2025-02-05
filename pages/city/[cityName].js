@@ -169,8 +169,12 @@ export default function CityPage({ cityData }) {
 export async function getStaticPaths() {
   try {
     const cities = await getAllCities();
-    const paths = cities.map(city => ({
-      params: { cityName: encodeURIComponent(city.name) }
+    // Only pre-generate the most important cities at build time
+    const importantCities = ['Paris', 'Lyon', 'Marseille'];
+    const paths = importantCities.map(cityName => ({
+      params: { 
+        cityName: encodeURIComponent(cityName)
+      }
     }));
 
     return {
@@ -179,7 +183,15 @@ export async function getStaticPaths() {
     };
   } catch (error) {
     console.error('Error in getStaticPaths:', error);
-    return { paths: [], fallback: 'blocking' };
+    // Return minimal set of paths if there's an error
+    return {
+      paths: [
+        { params: { cityName: 'Paris' } },
+        { params: { cityName: 'Lyon' } },
+        { params: { cityName: 'Marseille' } }
+      ],
+      fallback: 'blocking'
+    };
   }
 }
 
