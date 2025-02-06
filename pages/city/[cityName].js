@@ -38,6 +38,19 @@ export default function CityPage({ cityData }) {
     initialize();
   }, [isClient, cityData, router]);
 
+  useEffect(() => {
+    // Log initial render
+    console.log('CityPage mounted with data:', {
+      cityName: cityData.cityName,
+      hasRequiredFields: {
+        population: !!cityData.population,
+        region: !!cityData.region,
+        weatherData: !!cityData.matchingWeatherData,
+        coordinates: !!(cityData.latitude && cityData.longitude)
+      }
+    });
+  }, [cityData]);
+
   const seoData = {
     city: cityData.cityName,
     title: `${cityData.cityName} - Statistiques et Données | CityInfo`,
@@ -207,45 +220,93 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }) {
   try {
-    console.log('getStaticProps called for city:', params.cityName);
+    // Log initial request
+    console.log('=== getStaticProps Start ===');
+    console.log('Raw cityName param:', params.cityName);
+    
     const rawCityName = decodeURIComponent(params.cityName).trim();
+    console.log('Decoded and trimmed cityName:', rawCityName);
+    
     const { fetchCityData } = await import('../../lib/utils/FetchCityData');
     let cityData = null;
 
     // First, try to get the canonical name using getAllCities.
     try {
+      console.log('Attempting to get canonical name from getAllCities...');
       const { getAllCities } = await import('../../lib/cities');
       const cities = await getAllCities();
+      console.log('Total cities loaded:', cities.length);
+      
       const normalizedQuery = rawCityName.toLowerCase();
+      console.log('Normalized query:', normalizedQuery);
+      
       const matchedCity = cities.find(city => {
         const cityNameField = (city.name || city['Libellé_x'] || '').toLowerCase();
         const slugField = (city.slug || '').toLowerCase();
+        // Log potential matches for debugging
+        if (cityNameField.includes(normalizedQuery) || slugField.includes(normalizedQuery)) {
+          console.log('Potential match found:', {
+            searchedName: normalizedQuery,
+            cityNameField,
+            slugField,
+            originalName: city.name || city['Libellé_x']
+          });
+        }
         return cityNameField === normalizedQuery || slugField === normalizedQuery;
       });
 
       if (matchedCity) {
         const canonicalName = matchedCity.name || matchedCity['Libellé_x'];
+        console.log('Found canonical name:', canonicalName);
         cityData = await fetchCityData(canonicalName);
+        console.log('Successfully fetched city data with canonical name');
+      } else {
+        console.log('No match found in getAllCities');
       }
     } catch (err) {
-      console.error('Error using getAllCities: ', err);
+      console.error('Error in getAllCities lookup:', {
+        error: err.message,
+        stack: err.stack,
+        cityName: rawCityName
+      });
     }
 
     // If not found via getAllCities, fallback to querying with the raw city name.
     if (!cityData) {
+      console.log('Falling back to direct fetchCityData with:', rawCityName);
       cityData = await fetchCityData(rawCityName);
+      if (cityData) {
+        console.log('Successfully fetched city data with raw name');
+      } else {
+        console.log('Failed to fetch city data with raw name');
+      }
     }
 
     if (!cityData) {
+      console.log('=== getStaticProps End: No city data found ===');
       return { notFound: true };
     }
 
+    // Log successful completion
+    console.log('=== getStaticProps End: Success ===');
+    console.log('City data summary:', {
+      name: cityData.cityName,
+      population: cityData.population,
+      region: cityData.region,
+      hasWeatherData: !!cityData.matchingWeatherData
+    });
+
     return {
       props: { cityData },
-      revalidate: 60 // Reduce revalidation time to 1 minute for testing
+      revalidate: 60
     };
   } catch (error) {
-    console.error('Error in getStaticProps for city:', params.cityName, error);
+    console.error('=== getStaticProps Error ===', {
+      cityName: params.cityName,
+      errorMessage: error.message,
+      errorStack: error.stack,
+      errorType: error.constructor.name
+    });
     return { notFound: true };
   }
 } 
