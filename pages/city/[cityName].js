@@ -10,7 +10,6 @@ import { getAllCities } from '../../lib/cities';
 
 export default function CityPage({ cityData }) {
   const router = useRouter();
-  // Get city name from pre-fetched data rather than router query
   const cityName = cityData.cityName;
   const [isClient, setIsClient] = useState(false);
 
@@ -24,14 +23,10 @@ export default function CityPage({ cityData }) {
     async function initialize() {
       try {
         await new Promise(resolve => setTimeout(resolve, 100));
-
         setupEventListeners();
         setupBurgerMenu();
-
-        // Pass the pre-fetched data to avoid fetching it again:
         await displaySingleCity(cityName, cityData);
-
-        // Show comparison button on city pages
+        
         const comparisonBtn = document.getElementById('comparison-btn');
         if (comparisonBtn) comparisonBtn.style.display = 'block';
       } catch (error) {
@@ -43,9 +38,6 @@ export default function CityPage({ cityData }) {
     initialize();
   }, [cityName, router, isClient, cityData]);
 
-  if (!isClient) return null;
-
-  // Generate structured data for SEO
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "City",
@@ -79,20 +71,23 @@ export default function CityPage({ cityData }) {
         image={`https://cityinfo.fr/api/city-image/${encodeURIComponent(cityData.cityName)}`}
       />
 
-      {/* External scripts */}
-      <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-        crossOrigin=""
-      />
-      <Script
-        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-        crossOrigin=""
-      />
-      <Script src="https://cdn.jsdelivr.net/npm/chart.js" />
-      <Script src="https://unpkg.com/realm-web" />
+      {isClient && (
+        <>
+          <link
+            rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+            integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+            crossOrigin=""
+          />
+          <Script
+            src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossOrigin=""
+          />
+          <Script src="https://cdn.jsdelivr.net/npm/chart.js" />
+          <Script src="https://unpkg.com/realm-web" />
+        </>
+      )}
 
       <Layout>
         <section id="city-details">
