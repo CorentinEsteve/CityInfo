@@ -7,7 +7,11 @@ class MyDocument extends Document {
         <Head>
           {/* Essential meta tags */}
           <meta charSet="utf-8" />
-          <meta name="robots" content="index, follow" />
+          <meta name="robots" content="index, follow, max-image-preview:large" />
+          <meta name="google" content="notranslate" />
+          
+          {/* Favicon */}
+          <link rel="icon" href="/favicon.ico" />
           
           {/* Preconnect to external domains */}
           <link rel="preconnect" href="https://cdnjs.cloudflare.com" />

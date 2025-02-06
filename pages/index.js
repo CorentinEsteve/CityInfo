@@ -8,7 +8,27 @@ import { displayCities } from '../lib/views/DisplayCities';
 import { useRouter } from 'next/router';
 import SeoHead from '../components/SeoHead';
 
-export default function Home() {
+export async function getStaticProps() {
+  return {
+    props: {
+      seoData: {
+        title: 'CityInfo | Données des Villes de France',
+        description: 'Explorez et comparez les statistiques détaillées de plus de 32 000 villes françaises. Données démographiques, économiques et qualité de vie.',
+        canonicalUrl: 'https://cityinfo.fr',
+        structuredData: {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "CityInfo",
+          "url": "https://cityinfo.fr",
+          "description": "Explorez et comparez les statistiques détaillées de plus de 32 000 villes françaises.",
+          "inLanguage": "fr-FR"
+        }
+      }
+    }
+  };
+}
+
+export default function Home({ seoData }) {
   const router = useRouter();
   const { city } = router.query;
   const [isClient, setIsClient] = useState(false);
@@ -61,20 +81,7 @@ export default function Home() {
 
   return (
     <>
-      {city ? (
-        <SeoHead
-          city={city}
-          title={`${city} - Données et Statistiques | CityInfo`}
-          description={`Découvrez les données démographiques, économiques et environnementales de ${city}. Population, emploi, éducation, transport et plus encore sur CityInfo.`}
-          canonicalUrl={`https://cityinfo.fr/city/${encodeURIComponent(city)}`}
-        />
-      ) : (
-        <SeoHead
-          title="CityInfo | Données des Villes de France"
-          description="Découvrez les données démographiques, économiques et environnementales des villes de France sur CityInfo."
-          canonicalUrl="https://cityinfo.fr"
-        />
-      )}
+      <SeoHead {...seoData} />
 
       {/* Google tag (gtag.js) */}
       <Script async src="https://www.googletagmanager.com/gtag/js?id=G-NYY9D955EY" />
