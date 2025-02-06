@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCompass, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import { 
+  faCompass, 
+  faMagnifyingGlass 
+} from '@fortawesome/free-solid-svg-icons';
 import { displayRandomCity } from '../lib/views/DisplayRandomCity';
 
 export default function Layout({ children }) {
