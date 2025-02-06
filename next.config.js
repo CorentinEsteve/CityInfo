@@ -61,9 +61,4 @@ module.exports = {
       }
     ];
   },
-  // Optimize script loading
-  experimental: {
-    optimizeCss: true,
-    optimizeImages: true,
-  },
 }; 

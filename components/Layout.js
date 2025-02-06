@@ -44,6 +44,9 @@ export default function Layout({ children }) {
             <Link href="/city/Marseille">Marseille</Link>
             <Link href="/city/Bordeaux">Bordeaux</Link>
           </div>
+          <div id="loader" style={{ display: 'none' }}>
+            <Image src="/loader.svg" alt="Loading..." width={32} height={32} />
+          </div>
           <div className="content-area">
             <div className="city-cards"></div>
             <div className="search-results"></div>
@@ -68,9 +71,6 @@ export default function Layout({ children }) {
           </div>
         </div>
 
-        <div id="loader" style={{ display: 'none' }}>
-          <Image src="/loader.svg" alt="Loading..." width={32} height={32} />
-        </div>
         {children}
       </main>
     </div>
