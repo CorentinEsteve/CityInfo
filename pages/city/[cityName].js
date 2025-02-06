@@ -189,22 +189,27 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }) {
   try {
-    const rawCityName = decodeURIComponent(params.cityName);
+    const rawCityName = decodeURIComponent(params.cityName).trim();
     
-    // Normalize city name: remove diacritics and capitalize each word.
-    function normalizeCityName(name) {
-      if (!name) return '';
-      const withoutAccents = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      return withoutAccents
-        .toLowerCase()
-        .split(' ')
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
+    // Use the list of cities to determine the canonical name.
+    const { getAllCities } = await import('../../lib/cities');
+    const cities = await getAllCities();
+    const normalizedQuery = rawCityName.toLowerCase();
+    
+    // Match by city name or slug (if available).
+    const matchedCity = cities.find(city =>
+      city.name.toLowerCase() === normalizedQuery ||
+      (city.slug && city.slug.toLowerCase() === normalizedQuery)
+    );
+    
+    if (!matchedCity) {
+      return { notFound: true };
     }
-
-    const cityNameNormalized = normalizeCityName(rawCityName);
+    
+    // Use the canonical form from your database.
+    const canonicalName = matchedCity.name;
     const { fetchCityData } = await import('../../lib/utils/FetchCityData');
-    const cityData = await fetchCityData(cityNameNormalized);
+    const cityData = await fetchCityData(canonicalName);
     
     if (!cityData) {
       return { notFound: true };
