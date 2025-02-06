@@ -7,6 +7,8 @@ import Layout from '../components/Layout';
 import { displayCities } from '../lib/views/DisplayCities';
 import { useRouter } from 'next/router';
 import SeoHead from '../components/SeoHead';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 
 export async function getStaticProps() {
   return {
@@ -176,6 +178,16 @@ export default function Home({ seoData }) {
               </p>
             </div>
           </article>
+
+          <div className="search-container">
+            <FontAwesomeIcon icon={faMagnifyingGlass} className="search-icon" />
+            <input
+              type="text"
+              id="searchBar"
+              placeholder="Rechercher une ville..."
+              autoComplete="off"
+            />
+          </div>
         </section>
       </Layout>
       <footer>
