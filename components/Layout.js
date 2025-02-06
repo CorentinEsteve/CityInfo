@@ -14,7 +14,7 @@ export default function Layout({ children }) {
     <div className="container">
       <header className="header">
         <div className="header-content">
-          <Link href="/" className="logo-link">
+          <Link href="/" className="logo-link" title="Retour à l'accueil">
             <Image src="/logo.png" alt="Logo de CityInfo" id="logo" width={32} height={32} />
             <span>CityInfo</span>
           </Link>
@@ -39,10 +39,10 @@ export default function Layout({ children }) {
             <input type="text" id="searchBar" placeholder="Rechercher une ville..." />
           </div>
           <div className="popular-cities">
-            <Link href="/city/Paris">Paris</Link>
-            <Link href="/city/Lyon">Lyon</Link>
-            <Link href="/city/Marseille">Marseille</Link>
-            <Link href="/city/Bordeaux">Bordeaux</Link>
+            <Link href="/city/Paris" title="Découvrir Paris">Paris</Link>
+            <Link href="/city/Lyon" title="Découvrir Lyon">Lyon</Link>
+            <Link href="/city/Marseille" title="Découvrir Marseille">Marseille</Link>
+            <Link href="/city/Bordeaux" title="Découvrir Bordeaux">Bordeaux</Link>
           </div>
           <div id="loader" style={{ display: 'none' }}>
             <Image src="/loader.svg" alt="Loading..." width={32} height={32} />
