@@ -188,46 +188,83 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
-  try {
-    const rawCityName = decodeURIComponent(params.cityName).trim();
-    const { fetchCityData } = await import('../../lib/utils/FetchCityData');
-    let cityData = null;
+  const debugLog = (type, message, data = '') => {
+    const prefix = '[City Page getStaticProps]';
+    if (type === 'error') {
+      console.error(`${prefix} ❌ ${message}`, data);
+    } else if (type === 'warn') {
+      console.warn(`${prefix} ⚠️ ${message}`, data);
+    } else {
+      console.log(`${prefix} ℹ️ ${message}`, data);
+    }
+  };
 
-    // First, try to get the canonical name using getAllCities.
-    // (This ensures consistency with our client-side navigation.)
+  try {
+    // 1. Get and normalize the requested city name
+    const rawCityName = decodeURIComponent(params.cityName).trim();
+    debugLog('info', 'Processing request for city:', rawCityName);
+
+    // 2. Import required functions
+    const { fetchCityData } = await import('../../lib/utils/FetchCityData');
+    const { getAllCities } = await import('../../lib/cities');
+    
+    // 3. Try to find the canonical city name
+    let cityData = null;
+    const normalizedRequestedCity = rawCityName.toLowerCase();
+    
     try {
-      const { getAllCities } = await import('../../lib/cities');
+      // Get all cities and normalize their names
       const cities = await getAllCities();
-      const normalizedQuery = rawCityName.toLowerCase();
+      debugLog('info', 'Fetched available cities count:', cities.length);
+
+      // Look for a match in the cities list
       const matchedCity = cities.find(city => {
-        const cityNameField = (city.name || city['Libellé_x'] || '').toLowerCase();
-        const slugField = (city.slug || '').toLowerCase();
-        return cityNameField === normalizedQuery || slugField === normalizedQuery;
+        const normalizedName = (city.name || city['Libellé_x'] || '').trim().toLowerCase();
+        const normalizedSlug = (city.slug || '').trim().toLowerCase();
+        return normalizedName === normalizedRequestedCity || 
+               normalizedSlug === normalizedRequestedCity;
       });
 
       if (matchedCity) {
-        const canonicalName = matchedCity.name || matchedCity['Libellé_x'];
+        const canonicalName = (matchedCity.name || matchedCity['Libellé_x']).trim();
+        debugLog('info', 'Found canonical name:', canonicalName);
         cityData = await fetchCityData(canonicalName);
+      } else {
+        debugLog('warn', 'No exact match found in cities list for:', rawCityName);
       }
-    } catch (err) {
-      console.error('Error using getAllCities: ', err);
+    } catch (listError) {
+      debugLog('error', 'Error while searching cities list:', listError);
     }
 
-    // If not found via getAllCities, fallback to querying with the raw city name.
+    // 4. If no match found, try direct fetch with raw name
     if (!cityData) {
+      debugLog('info', 'Attempting direct fetch with:', rawCityName);
       cityData = await fetchCityData(rawCityName);
     }
 
+    // 5. Handle the result
     if (!cityData) {
+      debugLog('error', 'No data found for city:', rawCityName);
       return { notFound: true };
     }
 
+    debugLog('info', 'Successfully fetched data for:', cityData.cityName || rawCityName);
+    
     return {
-      props: { cityData },
-      revalidate: 3600
+      props: { 
+        cityData,
+        // Add metadata about the build
+        _debug: {
+          requestedName: rawCityName,
+          resolvedName: cityData.cityName,
+          timestamp: new Date().toISOString()
+        }
+      },
+      revalidate: 3600 // Revalidate every hour
     };
+
   } catch (error) {
-    console.error('Error in getStaticProps:', error);
+    debugLog('error', 'Fatal error in getStaticProps:', error);
     return { notFound: true };
   }
 } 
