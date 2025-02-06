@@ -46,16 +46,37 @@ export default function CityPage({ cityData }) {
   if (!isClient) return null;
 
   // Generate structured data for SEO
-  const structuredData = generateStructuredData(cityData);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "City",
+    "name": cityData.cityName,
+    "url": `https://cityinfo.fr/city/${encodeURIComponent(cityData.cityName)}`,
+    "description": `Découvrez les données démographiques, économiques et environnementales de ${cityData.cityName}`,
+    "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": cityData.region,
+      "containedInPlace": {
+        "@type": "Country",
+        "name": "France"
+      }
+    },
+    "population": cityData.population,
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": cityData.latitude,
+      "longitude": cityData.longitude
+    }
+  };
 
   return (
     <>
       <SeoHead 
-         city={cityName}
-         title={`CityInfo | Ville de ${cityName}`}
-         description={`Découvrez les données démographiques, économiques et environnementales de ${cityName} sur CityInfo.`}
-         canonicalUrl={`https://cityinfo.fr/city/${encodeURIComponent(cityName)}`}
-         structuredData={structuredData}
+        city={cityData.cityName}
+        title={`${cityData.cityName} - Statistiques et Données | CityInfo`}
+        description={`Découvrez ${cityData.cityName} : population ${cityData.population.toLocaleString()} habitants, emploi ${cityData.emploiScore}/10, transport ${cityData.transportScore}/10. Statistiques complètes et actualisées.`}
+        canonicalUrl={`https://cityinfo.fr/city/${encodeURIComponent(cityData.cityName)}`}
+        structuredData={structuredData}
+        image={`https://cityinfo.fr/api/city-image/${encodeURIComponent(cityData.cityName)}`}
       />
 
       {/* External scripts */}
