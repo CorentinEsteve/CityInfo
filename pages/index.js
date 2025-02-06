@@ -41,19 +41,6 @@ export default function Home({ seoData }) {
 
   useEffect(() => {
     setIsClient(true);
-    
-    // Add search functionality
-    const searchBar = document.getElementById('searchBar');
-    if (searchBar) {
-      let debounceTimer;
-      
-      searchBar.addEventListener('input', (e) => {
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-          displayCities(e.target.value);
-        }, 300);
-      });
-    }
   }, []);
 
   useEffect(() => {

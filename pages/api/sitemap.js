@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   try {
     const cities = await getAllCities();
     
-    // Create XML sitemap
+    // Create XML sitemap with a consistent city name (using 'name' or fallback to 'Libellé_x')
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
       <!-- Home page -->
@@ -22,13 +22,18 @@ export default async function handler(req, res) {
       </url>
 
       <!-- City pages -->
-      ${cities.map(city => `
-        <url>
-          <loc>https://cityinfo.fr/city/${encodeURIComponent(city['Libellé_x'])}</loc>
-          <changefreq>weekly</changefreq>
-          <priority>0.8</priority>
-        </url>
-      `).join('')}
+      ${cities
+        .map(city => {
+          const cityName = city.name || city['Libellé_x'] || '';
+          return `
+            <url>
+              <loc>https://cityinfo.fr/city/${encodeURIComponent(cityName)}</loc>
+              <changefreq>weekly</changefreq>
+              <priority>0.8</priority>
+            </url>
+          `;
+        })
+        .join('')}
     </urlset>`;
 
     res.setHeader('Content-Type', 'application/xml');

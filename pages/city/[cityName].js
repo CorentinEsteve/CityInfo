@@ -190,34 +190,40 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   try {
     const rawCityName = decodeURIComponent(params.cityName).trim();
-    
-    // Use the list of cities to determine the canonical name.
-    const { getAllCities } = await import('../../lib/cities');
-    const cities = await getAllCities();
-    const normalizedQuery = rawCityName.toLowerCase();
-    
-    // Match by city name or slug (if available).
-    const matchedCity = cities.find(city =>
-      city.name.toLowerCase() === normalizedQuery ||
-      (city.slug && city.slug.toLowerCase() === normalizedQuery)
-    );
-    
-    if (!matchedCity) {
-      return { notFound: true };
-    }
-    
-    // Use the canonical form from your database.
-    const canonicalName = matchedCity.name;
     const { fetchCityData } = await import('../../lib/utils/FetchCityData');
-    const cityData = await fetchCityData(canonicalName);
-    
+    let cityData = null;
+
+    // First, try to get the canonical name using getAllCities.
+    // (This ensures consistency with our client-side navigation.)
+    try {
+      const { getAllCities } = await import('../../lib/cities');
+      const cities = await getAllCities();
+      const normalizedQuery = rawCityName.toLowerCase();
+      const matchedCity = cities.find(city => {
+        const cityNameField = (city.name || city['Libellé_x'] || '').toLowerCase();
+        const slugField = (city.slug || '').toLowerCase();
+        return cityNameField === normalizedQuery || slugField === normalizedQuery;
+      });
+
+      if (matchedCity) {
+        const canonicalName = matchedCity.name || matchedCity['Libellé_x'];
+        cityData = await fetchCityData(canonicalName);
+      }
+    } catch (err) {
+      console.error('Error using getAllCities: ', err);
+    }
+
+    // If not found via getAllCities, fallback to querying with the raw city name.
+    if (!cityData) {
+      cityData = await fetchCityData(rawCityName);
+    }
+
     if (!cityData) {
       return { notFound: true };
     }
 
     return {
       props: { cityData },
-      // Revalidate every hour
       revalidate: 3600
     };
   } catch (error) {

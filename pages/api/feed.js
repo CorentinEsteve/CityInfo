@@ -2,20 +2,21 @@ import { getAllCities } from '../../lib/cities'; // Ensure this returns detailed
 
 export default async function handler(req, res) {
   res.setHeader("Content-Type", "application/rss+xml");
-  const baseUrl = 'https://www.yourdomain.com';
+  const baseUrl = 'https://cityinfo.fr';
 
   // Fetch city data – adjust the returned fields as necessary.
   const cities = await getAllCities();
 
   const items = cities
     .map(city => {
+      const canonicalName = city.name || city['Libellé_x'] || '';
       return `
         <item>
-          <title>Informations sur ${city.name}</title>
+          <title>Informations sur ${canonicalName}</title>
           <description>${city.description}</description>
-          <link>${baseUrl}/${encodeURIComponent(city.name)}</link>
+          <link>${baseUrl}/city/${encodeURIComponent(canonicalName)}</link>
           <pubDate>${new Date(city.updatedAt).toUTCString()}</pubDate>
-          <guid>${baseUrl}/${encodeURIComponent(city.name)}</guid>
+          <guid>${baseUrl}/city/${encodeURIComponent(canonicalName)}</guid>
         </item>
       `;
     })
