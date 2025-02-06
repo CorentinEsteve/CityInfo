@@ -88,6 +88,10 @@ module.exports = {
       {
         source: '/realm-web.js',
         destination: 'https://unpkg.com/realm-web@latest/dist/bundle.iife.js'
+      },
+      {
+        source: '/robots.txt',
+        destination: '/api/robots'
       }
     ];
   },
