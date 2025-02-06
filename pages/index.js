@@ -77,8 +77,6 @@ export default function Home({ seoData }) {
     initialize();
   }, [isClient, isInitialized]);
 
-  if (!isClient) return null;
-
   return (
     <>
       <SeoHead 
@@ -88,9 +86,9 @@ export default function Home({ seoData }) {
         structuredData={seoData.structuredData}
       />
 
+      {/* Client-side scripts */}
       {isClient && (
         <>
-          {/* Google tag (gtag.js) */}
           <Script async src="https://www.googletagmanager.com/gtag/js?id=G-NYY9D955EY" />
           <Script id="google-analytics">
             {`
@@ -101,7 +99,6 @@ export default function Home({ seoData }) {
             `}
           </Script>
 
-          {/* External scripts */}
           <Script
             src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
