@@ -189,9 +189,22 @@ export async function getStaticPaths() {
 
 export async function getStaticProps({ params }) {
   try {
-    const cityName = decodeURIComponent(params.cityName);
+    const rawCityName = decodeURIComponent(params.cityName);
+    
+    // Normalize city name: remove diacritics and capitalize each word.
+    function normalizeCityName(name) {
+      if (!name) return '';
+      const withoutAccents = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return withoutAccents
+        .toLowerCase()
+        .split(' ')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+    }
+
+    const cityNameNormalized = normalizeCityName(rawCityName);
     const { fetchCityData } = await import('../../lib/utils/FetchCityData');
-    const cityData = await fetchCityData(cityName);
+    const cityData = await fetchCityData(cityNameNormalized);
     
     if (!cityData) {
       return { notFound: true };
