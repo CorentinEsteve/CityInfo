@@ -15,7 +15,11 @@ class MyDocument extends Document {
           
           {/* Preconnect to critical domains */}
           <link rel="preconnect" href="https://unpkg.com" crossOrigin="anonymous" />
-          <link rel="preconnect" href="https://images.pexels.com" crossOrigin="anonymous" />
+          <link
+            rel="preconnect"
+            href="https://images.pexels.com"
+            crossOrigin="anonymous"
+          />
         </Head>
         <body>
           <Main />

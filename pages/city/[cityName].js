@@ -88,6 +88,17 @@ export default function CityPage({ cityData }) {
         <section id="city-details">
           <header>
             <h1>Données et Statistiques pour {cityName}</h1>
+            <div className="city-hero-image">
+              <Image
+                src={`/api/city-image/${encodeURIComponent(cityData.cityName)}`}
+                alt={`Photo de ${cityData.cityName}`}
+                width={1200}
+                height={630}
+                priority
+                className="city-cover-image"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
+              />
+            </div>
             <p>
               Découvrez en détails les informations essentielles sur {cityName}, incluant la démographie, l'économie, l'éducation et bien d'autres aspects fondamentaux.
             </p>
