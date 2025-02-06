@@ -42,7 +42,22 @@ const SeoHead = ({
       {structuredData && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                structuredData,
+                {
+                  "@type": "WebSite",
+                  "@id": "https://cityinfo.fr/#website",
+                  "url": "https://cityinfo.fr",
+                  "name": "CityInfo",
+                  "description": "Données des Villes de France",
+                  "inLanguage": "fr-FR"
+                }
+              ]
+            })
+          }}
           key="structured-data"
         />
       )}
