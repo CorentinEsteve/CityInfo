@@ -6,6 +6,15 @@ module.exports = {
   output: 'standalone',  // Creates a standalone build
   poweredByHeader: false,  // Removes the X-Powered-By header
   compress: true,  // Enables gzip compression
+  // Add specific configuration for production
+  experimental: {
+    // Enable streaming SSR
+    streaming: true
+  },
+  // Configure build output
+  distDir: '.next',
+  // Configure static generation
+  staticPageGenerationTimeout: 120,
   webpack: (config) => {
     config.module.rules.push({
       test: /\.css$/,
@@ -47,6 +56,16 @@ module.exports = {
           },
         ],
       },
+      // Add cache control for static pages
+      {
+        source: '/city/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, s-maxage=60, stale-while-revalidate=59'
+          }
+        ]
+      }
     ];
   },
   async rewrites() {
