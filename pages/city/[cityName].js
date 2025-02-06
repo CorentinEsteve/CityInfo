@@ -18,14 +18,14 @@ export default function CityPage({ cityData }) {
   }, []);
 
   useEffect(() => {
-    if (!isClient || !cityName) return;
-
+    if (!isClient) return;
+    
     async function initialize() {
       try {
         await new Promise(resolve => setTimeout(resolve, 100));
         setupEventListeners();
         setupBurgerMenu();
-        await displaySingleCity(cityName, cityData);
+        await displaySingleCity(cityData.cityName, cityData);
         
         const comparisonBtn = document.getElementById('comparison-btn');
         if (comparisonBtn) comparisonBtn.style.display = 'block';
@@ -36,58 +36,40 @@ export default function CityPage({ cityData }) {
     }
 
     initialize();
-  }, [cityName, router, isClient, cityData]);
+  }, [isClient, cityData, router]);
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "City",
-    "name": cityData.cityName,
-    "url": `https://cityinfo.fr/city/${encodeURIComponent(cityData.cityName)}`,
-    "description": `Découvrez les données démographiques, économiques et environnementales de ${cityData.cityName}`,
-    "containedInPlace": {
-      "@type": "AdministrativeArea",
-      "name": cityData.region,
+  const seoData = {
+    city: cityData.cityName,
+    title: `${cityData.cityName} - Statistiques et Données | CityInfo`,
+    description: `Découvrez ${cityData.cityName} : population ${cityData.population.toLocaleString()} habitants, emploi ${cityData.emploiScore}/10, transport ${cityData.transportScore}/10. Statistiques complètes et actualisées.`,
+    canonicalUrl: `https://cityinfo.fr/city/${encodeURIComponent(cityData.cityName)}`,
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "City",
+      "name": cityData.cityName,
+      "url": `https://cityinfo.fr/city/${encodeURIComponent(cityData.cityName)}`,
+      "description": `Découvrez les données démographiques, économiques et environnementales de ${cityData.cityName}`,
       "containedInPlace": {
-        "@type": "Country",
-        "name": "France"
+        "@type": "AdministrativeArea",
+        "name": cityData.region,
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "France"
+        }
+      },
+      "population": cityData.population,
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": cityData.latitude,
+        "longitude": cityData.longitude
       }
     },
-    "population": cityData.population,
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": cityData.latitude,
-      "longitude": cityData.longitude
-    }
+    image: `https://cityinfo.fr/api/city-image/${encodeURIComponent(cityData.cityName)}`
   };
 
   return (
     <>
-      <SeoHead 
-        city={cityData.cityName}
-        title={`${cityData.cityName} - Statistiques et Données | CityInfo`}
-        description={`Découvrez ${cityData.cityName} : population ${cityData.population.toLocaleString()} habitants, emploi ${cityData.emploiScore}/10, transport ${cityData.transportScore}/10. Statistiques complètes et actualisées.`}
-        canonicalUrl={`https://cityinfo.fr/city/${encodeURIComponent(cityData.cityName)}`}
-        structuredData={structuredData}
-        image={`https://cityinfo.fr/api/city-image/${encodeURIComponent(cityData.cityName)}`}
-      />
-
-      {isClient && (
-        <>
-          <link
-            rel="stylesheet"
-            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-            integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-            crossOrigin=""
-          />
-          <Script
-            src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-            crossOrigin=""
-          />
-          <Script src="https://cdn.jsdelivr.net/npm/chart.js" />
-          <Script src="https://unpkg.com/realm-web" />
-        </>
-      )}
+      <SeoHead {...seoData} />
 
       <Layout>
         <section id="city-details">
@@ -177,6 +159,19 @@ export default function CityPage({ cityData }) {
           </article>
         </section>
       </Layout>
+
+      {isClient && (
+        <>
+          <Script
+            src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossOrigin=""
+            strategy="lazyOnload"
+          />
+          <Script src="https://cdn.jsdelivr.net/npm/chart.js" strategy="lazyOnload" />
+          <Script src="https://unpkg.com/realm-web" strategy="lazyOnload" />
+        </>
+      )}
     </>
   );
 }

@@ -24,17 +24,20 @@ class MyDocument extends Document {
           <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
           <link rel="preconnect" href="https://unpkg.com" />
           
+          {/* Leaflet CSS */}
+          <link
+            rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+            integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+            crossOrigin=""
+          />
+          
           {/* External stylesheets */}
           <link
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
             crossOrigin="anonymous"
             referrerPolicy="no-referrer"
-          />
-          <link
-            rel="stylesheet"
-            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-            crossOrigin=""
           />
         </Head>
         <body>
