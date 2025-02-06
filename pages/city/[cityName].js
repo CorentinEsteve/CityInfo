@@ -208,6 +208,23 @@ export async function getStaticPaths() {
     'Strasbourg'
   ];
 
+  // Try to get the cities from the API
+  try {
+    const { getAllCities } = await import('../../lib/cities');
+    const cities = await getAllCities();
+    
+    if (cities && cities.length > 0) {
+      // Use the API data if available
+      const paths = cities.map(city => ({
+        params: { cityName: city.name || city['Libellé_x'] }
+      }));
+      return { paths, fallback: 'blocking' };
+    }
+  } catch (error) {
+    console.error('Error getting static paths:', error);
+  }
+
+  // Fallback to major cities if API fails
   const paths = majorCities.map(city => ({
     params: { cityName: city }
   }));
