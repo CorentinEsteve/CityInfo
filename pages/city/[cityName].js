@@ -170,8 +170,27 @@ export default function CityPage({ cityData }) {
 // -------------------------
 
 export async function getStaticPaths() {
+  // Pre-generate paths for major cities
+  const majorCities = [
+    'Paris',
+    'Marseille',
+    'Lyon',
+    'Toulouse',
+    'Nice',
+    'Nantes',
+    'Strasbourg',
+    'Montpellier',
+    'Bordeaux',
+    'Lille'
+  ];
+
+  const paths = majorCities.map(city => ({
+    params: { cityName: city }
+  }));
+
   return {
-    paths: [],
+    paths,
+    // Enable ISR for other cities
     fallback: 'blocking'
   };
 }
@@ -187,9 +206,16 @@ export async function getStaticProps({ params }) {
     }
 
     return {
-      props: { cityData },
-      // Revalidate every hour
-      revalidate: 3600
+      props: { 
+        cityData,
+        seoData: {
+          title: `${cityName} - CityInfo | Données et Statistiques`,
+          description: `Découvrez les données démographiques, économiques et environnementales de ${cityName}. Population, emploi, éducation, transport et plus encore.`,
+          canonicalUrl: `https://cityinfo.fr/city/${encodeURIComponent(cityName)}`,
+          structuredData: generateStructuredData(cityData)
+        }
+      },
+      revalidate: 3600 // Revalidate every hour
     };
   } catch (error) {
     console.error('Error in getStaticProps:', error);
