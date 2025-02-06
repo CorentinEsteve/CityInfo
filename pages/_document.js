@@ -5,7 +5,16 @@ class MyDocument extends Document {
     return (
       <Html lang="fr">
         <Head>
-          {/* Global header items */}
+          {/* Essential meta tags */}
+          <meta charSet="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta name="robots" content="index, follow" />
+          
+          {/* Preconnect to external domains */}
+          <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+          <link rel="preconnect" href="https://unpkg.com" />
+          
+          {/* External stylesheets */}
           <link
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -17,9 +26,6 @@ class MyDocument extends Document {
             href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
             crossOrigin=""
           />
-          {/* You can add other global links or preconnects here */}
-          <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-          <link rel="preconnect" href="https://unpkg.com" />
         </Head>
         <body>
           <Main />
