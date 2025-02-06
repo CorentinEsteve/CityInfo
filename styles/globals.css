@@ -417,7 +417,7 @@ body {
 
 .navigation {
   display: flex;
-  justify-content: start;
+  justify-content: flex-start;
   color: #808080;
 }
 

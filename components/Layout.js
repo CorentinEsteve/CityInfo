@@ -15,7 +15,14 @@ export default function Layout({ children }) {
       <header className="header">
         <div className="header-content">
           <Link href="/" className="logo-link" title="Retour à l'accueil">
-            <Image src="/logo.png" alt="Logo de CityInfo" id="logo" width={32} height={32} />
+            <Image 
+              src="/logo.png" 
+              alt="Logo de CityInfo" 
+              id="logo" 
+              width={32} 
+              height={32}
+              priority
+            />
             <span>CityInfo</span>
           </Link>
           <nav className="navigation">
