@@ -34,6 +34,11 @@ export default function Home({ seoData }) {
   const [isClient, setIsClient] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
 
+  // Add click handler for popular cities
+  const handleCityClick = (cityName) => {
+    router.push(`/city/${encodeURIComponent(cityName)}`);
+  };
+
   useEffect(() => {
     setIsClient(true);
     
@@ -123,6 +128,31 @@ export default function Home({ seoData }) {
           </div>
   
           <div className="city-cards"></div>
+  
+          <div className="search-container">
+            <i className="fas fa-search search-icon"></i>
+            <input
+              type="text"
+              id="searchBar"
+              placeholder="Rechercher une ville..."
+              autoComplete="off"
+            />
+          </div>
+  
+          <div className="popular-cities">
+            {['Paris', 'Lyon', 'Marseille', 'Bordeaux'].map((cityName) => (
+              <a
+                key={cityName}
+                href={`/city/${encodeURIComponent(cityName)}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleCityClick(cityName);
+                }}
+              >
+                {cityName}
+              </a>
+            ))}
+          </div>
   
           <article className="seo-content">
             <div className="article-image">
