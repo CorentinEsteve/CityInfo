@@ -181,31 +181,10 @@ export default function CityPage({ cityData }) {
 // -------------------------
 
 export async function getStaticPaths() {
-  try {
-    // Get list of major cities for initial static generation
-    const majorCities = [
-      'Paris', 'Marseille', 'Lyon', 'Toulouse', 'Nice', 
-      'Nantes', 'Strasbourg', 'Montpellier', 'Bordeaux', 
-      'Lille', 'Rennes', 'Reims', 'Saint-Étienne', 'Toulon',
-      'Le Havre', 'Grenoble', 'Dijon', 'Angers'
-    ];
-
-    // Generate paths for major cities
-    const paths = majorCities.map(city => ({
-      params: { cityName: city }
-    }));
-
-    return {
-      paths,
-      // Use fallback: 'blocking' for other cities
-      // This will server-side render pages on first request
-      // and cache them for subsequent requests
-      fallback: 'blocking'
-    };
-  } catch (error) {
-    console.error('Error in getStaticPaths:', error);
-    return { paths: [], fallback: 'blocking' };
-  }
+  return {
+    paths: [],
+    fallback: 'blocking'
+  };
 }
 
 export async function getStaticProps({ params }) {
@@ -220,8 +199,8 @@ export async function getStaticProps({ params }) {
 
     return {
       props: { cityData },
-      // Revalidate every 24 hours
-      revalidate: 86400
+      // Revalidate every hour
+      revalidate: 3600
     };
   } catch (error) {
     console.error('Error in getStaticProps:', error);
