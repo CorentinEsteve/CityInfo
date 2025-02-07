@@ -2492,7 +2492,11 @@ footer p{
 }
 
 .city-cover-image {
-  width: 100%;
+  width: 30vh;
   height: auto;
   object-fit: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
 }
