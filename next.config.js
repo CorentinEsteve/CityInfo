@@ -6,23 +6,10 @@ module.exports = {
   output: 'standalone',  // Creates a standalone build
   poweredByHeader: false,  // Removes the X-Powered-By header
   compress: true,  // Enables gzip compression
-  // Add specific configuration for production
-  experimental: {
-    // Enable streaming SSR
-    streaming: true
-  },
   // Configure build output
   distDir: '.next',
   // Configure static generation
   staticPageGenerationTimeout: 120,
-  // Remove the custom webpack CSS loader—Next.js handles CSS automatically.
-  // webpack: (config) => {
-  //   config.module.rules.push({
-  //     test: /\.css$/,
-  //     use: ['style-loader', 'css-loader']
-  //   });
-  //   return config;
-  // },
   // Add image domains if you're using next/image
   images: {
     domains: ['unpkg.com', 'images.pexels.com'],

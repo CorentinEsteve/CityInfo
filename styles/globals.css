@@ -1985,6 +1985,9 @@ footer p{
   padding: 0.75rem 1.5rem;
   background: rgba(255, 255, 255, 0.15);
   color: white;
+  font-size: 1rem;
+  font-family: 'Montserrat', sans-serif;
+  border-radius: 8px;
 }
 
 .home-button:hover {
@@ -2490,16 +2493,14 @@ footer p{
 .city-hero-image {
   position: relative;
   width: 100%;
-  max-width: 400px !important;
   height: auto;
-  margin: 1rem auto !important;
+  margin: 1rem 0;
   border-radius: 8px;
   overflow: hidden;
 }
 
 .city-cover-image {
-  width: 100% !important;
-  height: auto !important;
+  width: 100%;
+  height: auto;
   object-fit: cover;
-  display: block;
 }
