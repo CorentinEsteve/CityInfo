@@ -88,7 +88,7 @@ export default function CityPage({ cityData }) {
         <section id="city-details">
           <header>
             <h1>Données et Statistiques pour {cityName}</h1>
-            <div className="city-hero-image" style={{ maxWidth: '400px', margin: '1rem auto' }}>
+            <div className="city-hero-image">
               <Image
                 src="/map-image.png"
                 alt={`Photo de ${cityData.cityName}`}
@@ -96,8 +96,6 @@ export default function CityPage({ cityData }) {
                 height={200}
                 priority
                 className="city-cover-image"
-                sizes="(max-width: 768px) 100vw, 400px"
-                style={{ width: '100%', height: 'auto' }}
               />
             </div>
             <p>
