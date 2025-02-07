@@ -77,7 +77,7 @@ export default function CityPage({ cityData }) {
         "longitude": cityData.longitude
       }
     },
-    image: `https://cityinfo.fr/api/city-image/${encodeURIComponent(cityData.cityName)}`
+    image: `https://cityinfo.fr/api/images?city=${encodeURIComponent(cityData.cityName)}`
   };
 
   return (
