@@ -88,15 +88,16 @@ export default function CityPage({ cityData }) {
         <section id="city-details">
           <header>
             <h1>Données et Statistiques pour {cityName}</h1>
-            <div className="city-hero-image">
+            <div className="city-hero-image" style={{ maxWidth: '400px', margin: '1rem auto' }}>
               <Image
-                src={`/api/city-image/${encodeURIComponent(cityData.cityName)}`}
+                src="/map-image.png"
                 alt={`Photo de ${cityData.cityName}`}
-                width={1200}
-                height={630}
+                width={400}
+                height={200}
                 priority
                 className="city-cover-image"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
+                sizes="(max-width: 768px) 100vw, 400px"
+                style={{ width: '100%', height: 'auto' }}
               />
             </div>
             <p>

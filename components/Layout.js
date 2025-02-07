@@ -22,8 +22,8 @@ export default function Layout({ children }) {
               src="/logo.png" 
               alt="Logo de CityInfo" 
               id="logo" 
-              width={32} 
-              height={32}
+              width={80} 
+              height={80}
               priority
             />
             <span>CityInfo</span>

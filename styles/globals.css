@@ -2490,14 +2490,16 @@ footer p{
 .city-hero-image {
   position: relative;
   width: 100%;
+  max-width: 400px !important;
   height: auto;
-  margin: 1rem 0;
+  margin: 1rem auto !important;
   border-radius: 8px;
   overflow: hidden;
 }
 
 .city-cover-image {
-  width: 100%;
-  height: auto;
+  width: 100% !important;
+  height: auto !important;
   object-fit: cover;
+  display: block;
 }
