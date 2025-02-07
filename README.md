@@ -97,3 +97,6 @@ npm run build
 
 # Restart the app
 pm2 restart cityinfo
+
+# Reboot server if necessary
+sudo reboot

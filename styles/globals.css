@@ -135,9 +135,7 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  justify-content: center;
-  padding: 10rem 1rem 4rem 1rem;
-  background: transparent;
+  padding: 15rem 1rem 4rem 1rem;
 }
 
 .hero h1 {
@@ -267,7 +265,6 @@ body {
 /* Search results */
 .search-results {
   width: 100%;
-  background: white;
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   overflow: hidden;
@@ -278,7 +275,6 @@ body {
 #cityTable {
   width: 100%;
   border-collapse: collapse;
-  background: white;
   font-size: .95rem;
 }
 
@@ -295,7 +291,6 @@ body {
 }
 
 #cityTable th {
-  background: white;
   color: #666;
   font-weight: 500;
   text-align: left;
@@ -1163,7 +1158,7 @@ h2 {
 .city-row {
   border-bottom: 1px solid rgb(238, 238, 238);
   cursor: pointer;
-  background-color: white;
+  background-color: rgba(255, 255, 255, 0.8);
   color: rgb(92, 92, 92);
 }
 
@@ -1176,6 +1171,7 @@ h2 {
 th, td {
   padding: 0.6rem 1.5rem;
   text-align: right;
+  background-color: rgba(255, 255, 255, 0.8);
 }
 
 th {
@@ -1819,7 +1815,6 @@ footer p{
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  background: white;
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   overflow: hidden;
@@ -1835,7 +1830,6 @@ footer p{
 #cityTable {
   width: 100%;
   border-collapse: collapse;
-  background: white;
 }
 
 .city-row {
@@ -1847,7 +1841,6 @@ footer p{
 }
 
 #cityTable th {
-  background: white;
   color: #666;
   font-weight: 500;
   text-align: right;
@@ -1929,7 +1922,6 @@ footer p{
 /* Update search results styles */
 .search-results {
   width: 100%;
-  background: white;
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   overflow: hidden;
