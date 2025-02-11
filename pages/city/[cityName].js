@@ -94,7 +94,8 @@ export default function CityPage({ cityData }) {
                 alt={`Photo de ${cityData.cityName}`}
                 width={400}
                 height={200}
-                priority
+                loading="lazy"
+                priority={false}
                 className="city-cover-image"
               />
             </div>
