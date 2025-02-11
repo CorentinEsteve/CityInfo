@@ -159,6 +159,7 @@ p {
   align-items: center;
   text-align: center;
   padding: 15rem 1rem 4rem 1rem;
+  margin-bottom: 4rem;
 }
 
 .hero h1 {
@@ -2489,4 +2490,128 @@ footer p{
   justify-content: center;
   align-items: center;
   margin: 0 auto;
+}
+
+/* Featured Cities Section */
+.featured-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: -2rem auto 4rem;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.featured-section h2 {
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.featured-cities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.featured-city-card {
+  display: flex;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.featured-city-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.featured-city-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.featured-city-content .city-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.city-info h3 {
+  color: white;
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 500;
+}
+
+.city-info p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.city-info .population {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.5rem;
+}
+
+.city-score {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.city-score .score {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.arrow-icon {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.featured-city-card:hover .arrow-icon {
+  transform: translateX(3px);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Loading spinner */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  grid-column: 1 / -1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .featured-section {
+    margin: 2rem auto;
+  }
+
+  .featured-cities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-section h2 {
+    font-size: 1.2rem;
+  }
 }

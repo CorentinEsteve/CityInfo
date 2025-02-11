@@ -1,13 +1,44 @@
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faCompass, 
-  faMagnifyingGlass 
+  faMagnifyingGlass,
+  faArrowRight 
 } from '@fortawesome/free-solid-svg-icons';
 import { displayRandomCity } from '../lib/views/DisplayRandomCity';
+import { displayFeaturedCities } from '../lib/views/DisplayFeaturedCities';
 
 export default function Layout({ children }) {
+  const [featuredCities, setFeaturedCities] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [showFeatured, setShowFeatured] = useState(true);
+
+  useEffect(() => {
+    async function loadFeaturedCities() {
+      const cities = await displayFeaturedCities();
+      setFeaturedCities(cities);
+      setLoading(false);
+    }
+    loadFeaturedCities();
+
+    // Hide featured cities when URL changes to a city page
+    const handleRouteChange = (url) => {
+      setShowFeatured(!url.includes('/city/'));
+    };
+
+    // Check initial URL
+    handleRouteChange(window.location.pathname);
+
+    // Listen for URL changes
+    window.addEventListener('popstate', () => handleRouteChange(window.location.pathname));
+    
+    return () => {
+      window.removeEventListener('popstate', () => handleRouteChange(window.location.pathname));
+    };
+  }, []);
+
   const handleExploreClick = async (e) => {
     e.preventDefault();
     await displayRandomCity();
@@ -54,6 +85,7 @@ export default function Layout({ children }) {
             <Link href="/city/Marseille" title="Découvrir Marseille">Marseille</Link>
             <Link href="/city/Bordeaux" title="Découvrir Bordeaux">Bordeaux</Link>
           </div>
+
           <div id="loader" style={{ display: 'none' }}>
             <Image src="/loader.svg" alt="Loading..." width={32} height={32} />
           </div>
@@ -80,6 +112,40 @@ export default function Layout({ children }) {
             </div>
           </div>
         </div>
+
+        {showFeatured && (
+          <section className="featured-section">
+            <h2>Villes les mieux notées</h2>
+            <div className="featured-cities-grid">
+              {loading ? (
+                <div className="loading-spinner">
+                  <Image src="/loader.svg" alt="Loading..." width={32} height={32} />
+                </div>
+              ) : (
+                featuredCities.map((city, index) => (
+                  <Link 
+                    href={`/city/${encodeURIComponent(city.name)}`} 
+                    key={index}
+                    className="featured-city-card"
+                    onClick={() => setShowFeatured(false)}
+                  >
+                    <div className="featured-city-content">
+                      <div className="city-info">
+                        <h3>{city.name}</h3>
+                        <p>{city.region}</p>
+                        <p className="population">{city.population} habitants</p>
+                      </div>
+                      <div className="city-score">
+                        <span className="score">{city.score}</span>
+                        <FontAwesomeIcon icon={faArrowRight} className="arrow-icon" />
+                      </div>
+                    </div>
+                  </Link>
+                ))
+              )}
+            </div>
+          </section>
+        )}
 
         {children}
       </main>
