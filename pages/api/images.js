@@ -15,6 +15,15 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'City parameter is required' });
   }
 
+  // Special case for Étampes
+  if (city === 'Étampes') {
+    return res.status(200).json({
+      url: '/etampes.jpeg',
+      photographer: null,
+      photographerUrl: null
+    });
+  }
+
   try {
     if (process.env.PEXELS_API_KEY) {
       const result = await client.photos.search({
