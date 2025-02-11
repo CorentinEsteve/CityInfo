@@ -2493,7 +2493,7 @@ footer p{
 }
 
 .city-cover-image {
-  width: 30vh;
+  width: 100%;
   height: auto;
   max-height: 15rem;
   border-radius: 10px;
@@ -2504,4 +2504,15 @@ footer p{
   margin: 0 auto;
   margin-bottom: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.map-image {
+  width: 30vh;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
 }

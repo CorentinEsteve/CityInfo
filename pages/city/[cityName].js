@@ -96,7 +96,7 @@ export default function CityPage({ cityData }) {
                 height={200}
                 loading="lazy"
                 priority={false}
-                className="city-cover-image"
+                className="map-image"
               />
             </div>
             <p>
