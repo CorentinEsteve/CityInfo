@@ -34,9 +34,9 @@ export default async function handler(req, res) {
       });
     }
 
-    // Fallback image
+    // Fallback image - using relative path from public folder
     return res.status(200).json({
-      url: 'france.jpg',
+      url: '/france.jpg',
       photographer: null,
       photographerUrl: null
     });
@@ -45,7 +45,7 @@ export default async function handler(req, res) {
     console.error('Pexels API error:', error);
     // Return fallback image on error
     return res.status(200).json({
-      url: 'france.jpg',
+      url: '/france.jpg',
       photographer: null,
       photographerUrl: null
     });

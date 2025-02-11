@@ -12,7 +12,7 @@ module.exports = {
   staticPageGenerationTimeout: 120,
   // Add image domains if you're using next/image
   images: {
-    domains: ['unpkg.com', 'images.pexels.com'],
+    domains: ['images.pexels.com'],
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
