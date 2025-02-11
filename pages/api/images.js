@@ -1,7 +1,6 @@
 import { createClient } from 'pexels';
 
-// Use the correct API key from your .env.local file
-const client = createClient('DUBSiInsQFXMUJSC8Xbx9kQGhbHnNSq7SWjVgjNRvvjUTQzmGhZhUTjy');
+const client = createClient(process.env.NEXT_PUBLIC_PEXELS_API_KEY || 'DUBSiInsQFXMUJSC8Xbx9kQGhbHnNSq7SWjVgjNRvvjUTQzmGhZhUTjy');
 
 export default async function handler(req, res) {
   const { method, query } = req;
@@ -18,30 +17,35 @@ export default async function handler(req, res) {
 
   try {
     const result = await client.photos.search({
-      query: `${city} city`,
+      query: `${city} france city`,
       per_page: 1,
-      orientation: 'landscape'
+      orientation: 'landscape',
+      size: 'large'
     });
 
     if (result.photos && result.photos.length > 0) {
+      // Use the large2x size for better quality
+      const imageUrl = result.photos[0].src.large2x;
+      
       return res.status(200).json({
-        url: result.photos[0].src.large,
+        url: imageUrl,
         photographer: result.photos[0].photographer,
         photographerUrl: result.photos[0].photographer_url
       });
     }
 
-    // Fallback image if no results found
-    return res.status(404).json({
-      url: '/france.jpg',
+    // Fallback image
+    return res.status(200).json({
+      url: '/images/france-default.jpg',
       photographer: null,
       photographerUrl: null
     });
 
   } catch (error) {
     console.error('Pexels API error:', error);
-    return res.status(500).json({
-      url: '/france.jpg',
+    // Return fallback image on error
+    return res.status(200).json({
+      url: '/images/france-default.jpg',
       photographer: null,
       photographerUrl: null
     });
