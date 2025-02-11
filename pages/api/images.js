@@ -1,6 +1,6 @@
 import { createClient } from 'pexels';
 
-const client = createClient(process.env.NEXT_PUBLIC_PEXELS_API_KEY || 'DUBSiInsQFXMUJSC8Xbx9kQGhbHnNSq7SWjVgjNRvvjUTQzmGhZhUTjy');
+const client = createClient(process.env.PEXELS_API_KEY);
 
 export default async function handler(req, res) {
   const { method, query } = req;
@@ -16,25 +16,23 @@ export default async function handler(req, res) {
   }
 
   try {
-    const result = await client.photos.search({
-      query: `${city} france city`,
-      per_page: 1,
-      orientation: 'landscape',
-      size: 'large'
-    });
-
-    if (result.photos && result.photos.length > 0) {
-      // Use the large2x size for better quality
-      const imageUrl = result.photos[0].src.large2x;
-      
-      return res.status(200).json({
-        url: imageUrl,
-        photographer: result.photos[0].photographer,
-        photographerUrl: result.photos[0].photographer_url
+    if (process.env.PEXELS_API_KEY) {
+      const result = await client.photos.search({
+        query: `${city} france city`,
+        per_page: 1,
+        orientation: 'landscape',
+        size: 'large'
       });
+
+      if (result.photos?.[0]?.src?.large2x) {
+        return res.status(200).json({
+          url: result.photos[0].src.large2x,
+          photographer: result.photos[0].photographer,
+          photographerUrl: result.photos[0].photographer_url
+        });
+      }
     }
 
-    // Fallback image - using relative path from public folder
     return res.status(200).json({
       url: '/france.jpg',
       photographer: null,
@@ -43,7 +41,6 @@ export default async function handler(req, res) {
 
   } catch (error) {
     console.error('Pexels API error:', error);
-    // Return fallback image on error
     return res.status(200).json({
       url: '/france.jpg',
       photographer: null,
