@@ -547,6 +547,18 @@ p {
   width: 100%;
 }
 
+.featured-city-info {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: stretch; 
+  margin-bottom: 1rem;
+}
+
+.featured-city-info h3 {
+  margin-top: 0;
+}
+
 .city-card-header {
   min-height: 100%;
   display: flex;
@@ -713,9 +725,9 @@ h2 {
 
 .city-info{
   display: flex;
-  flex-direction: column;
   flex-wrap: wrap;
-  align-items: stretch; 
+  align-items: stretch;
+  gap: 1rem; 
 }
 
 .city-info-tag {

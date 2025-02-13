@@ -130,7 +130,7 @@ export default function Layout({ children }) {
                     onClick={() => setShowFeatured(false)}
                   >
                     <div className="featured-city-content">
-                      <div className="city-info">
+                      <div className="featured-city-info">
                         <h3>{city.name}</h3>
                         <p>{city.region}</p>
                         <p className="population">{city.population} habitants</p>
