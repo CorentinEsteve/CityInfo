@@ -1,21 +1,19 @@
-import { cityAPI } from '../../lib/utils/api';
+import { getCitiesByPopulation } from '../../lib/server/citiesRepository';
 
 export default async function handler(req, res) {
   try {
-    console.log('Health check: Testing MongoDB API connection...');
     const startTime = Date.now();
-    
-    const data = await cityAPI.searchCities('paris');
+    const data = await getCitiesByPopulation('paris', 1);
     const fetchTime = Date.now() - startTime;
-    
+
     res.status(200).json({
       status: 'healthy',
-      mongodbApi: {
+      mongodb: {
         responseTime: fetchTime,
         status: 200,
         dataReceived: !!data,
-        sampleDataReceived: data.length > 0
-      }
+        sampleDataReceived: data.length > 0,
+      },
     });
   } catch (error) {
     console.error('Health check failed:', error);
@@ -24,8 +22,8 @@ export default async function handler(req, res) {
       error: {
         message: error.message,
         cause: error.cause,
-        name: error.name
-      }
+        name: error.name,
+      },
     });
   }
-} 
+}

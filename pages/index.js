@@ -97,7 +97,6 @@ export default function Home({ seoData }) {
             crossOrigin=""
           />
           <Script src="https://cdn.jsdelivr.net/npm/chart.js" />
-          <Script src="https://unpkg.com/realm-web" />
         </>
       )}
 

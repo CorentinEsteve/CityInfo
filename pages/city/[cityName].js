@@ -193,7 +193,6 @@ export default function CityPage({ cityData }) {
             strategy="lazyOnload"
           />
           <Script src="https://cdn.jsdelivr.net/npm/chart.js" strategy="lazyOnload" />
-          <Script src="https://unpkg.com/realm-web" strategy="lazyOnload" />
         </>
       )}
     </>
